@@ -1,0 +1,278 @@
+/* Group formation and game setup. The in-match scorecard has a separate layout. */
+:root{
+  --golfer-paper:#fff2cd;
+  --golfer-yellow:#ffda09;
+  --golfer-ink:#041c34;
+  --golfer-line:#f6eec357;
+}
+:is(.home.screen,.partyProfile) #players,:is(.home,.groupModal,.partyProfile) #players :is(.member,.addPerson),.profile :is(.nameField,.option){
+  --golfer-cut:polygon(var(--notch) 0,calc(100% - var(--notch)) 0,100% var(--notch),100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,var(--notch) 100%,0 calc(100% - var(--notch)),0 var(--notch));
+}
+
+/* The players panel uses the same paper edge as the landscape banners. */
+:is(.home.screen,.partyProfile) #players{
+  --notch:min(2.65vh,1.06em);
+  position:relative;isolation:isolate;border:none;border-radius:0;
+  clip-path:var(--golfer-cut);background:#efe0b799;color:var(--golfer-paper);
+  box-shadow:none;padding:1.05em;
+}
+:is(.home.screen,.partyProfile) #players::before{
+  content:"";position:absolute;z-index:-1;inset:1px;
+  clip-path:var(--golfer-cut);background:#031c34;
+}
+:is(.home,.groupModal,.partyProfile) #players .rosterHead{
+  color:var(--golfer-paper);border-bottom:none;
+  padding:0 .08em;margin-bottom:.65em;gap:.54em;
+}
+:is(.home,.groupModal,.partyProfile) #players .rosterHead h2{
+  display:flex;align-items:center;gap:.6em;flex:1;
+  font:790 1.08em/.98 Outfit;text-transform:uppercase;letter-spacing:.12em;
+}
+:is(.home,.groupModal,.partyProfile) #players .rosterHead h2:after,.profile .golferFields h3:after{
+  content:"";flex:1;height:1px;background:#f7eacfcf;
+}
+:is(.home,.groupModal,.partyProfile) #players .rosterHead .ico{
+  color:var(--golfer-paper);width:1.55em;height:1.55em;transform:skewX(-8deg);
+}
+:is(.home,.groupModal,.partyProfile) #players .rosterHead b{
+  background:transparent;color:var(--golfer-paper);font:740 .96em/1.1 Outfit;
+  letter-spacing:.035em;padding-inline:0;
+}
+:is(.home,.groupModal,.partyProfile) #players .member{
+  --notch:.58em;position:relative;isolation:isolate;
+  background:#f8edd1;border:0;border-radius:0;clip-path:var(--golfer-cut);
+  color:#fff5db;padding:.22em .42em .22em .65em;transition:background .15s;
+}
+:is(.home,.groupModal,.partyProfile) #players .member:before{
+  content:"";position:absolute;inset:1.5px;z-index:-1;clip-path:var(--golfer-cut);
+  background:#061f39;transition:background .15s;
+}
+:is(.home,.groupModal,.partyProfile) #players .member:is(:hover,:focus-within,[aria-current]){
+  background:var(--golfer-yellow);
+}
+:is(.home,.groupModal,.partyProfile) #players .member:is(:hover,:focus-within,[aria-current]):before{
+  background:#113751;inset:3px;
+}
+:is(.home,.groupModal,.partyProfile) #players .member .face,.config .setupPerson .face{
+  background:var(--tone);box-shadow:inset 0 0 0 1.5px #fff6dcca;
+}
+:is(.home,.groupModal,.partyProfile) #players .member .face{width:3.22em}
+:is(.home,.groupModal,.partyProfile) #players:has(.team>:nth-child(5)) .member .face{width:2.76em}
+:is(.home,.groupModal,.partyProfile) #players .pickMember{gap:.72em}
+:is(.home,.groupModal,.partyProfile) #players .memberName strong{
+  font:900 1.51em/1.22 Barlow;letter-spacing:.012em;transform:skewX(-12deg);
+  text-transform:uppercase;padding-right:.1em;
+}
+:is(.home,.groupModal,.partyProfile) #players .editBtn{
+  color:var(--golfer-paper);background:none;border-radius:0;box-shadow:none;
+}
+:is(.home,.groupModal,.partyProfile) #players .editBtn:hover{color:var(--golfer-yellow)}
+:is(.home,.groupModal,.partyProfile) #players .addPerson{
+  --notch:.38em;
+  clip-path:var(--golfer-cut);background:var(--golfer-paper);color:var(--golfer-paper);
+  isolation:isolate;position:relative;
+  font:760 1em/1 Outfit;text-transform:uppercase;letter-spacing:.12em;
+  padding:.74em 0;margin-top:.73em;gap:.39em;border:0;border-radius:0;
+}
+:is(.home,.groupModal,.partyProfile) #players .addPerson:before{
+  content:"";position:absolute;inset:1px;z-index:-1;clip-path:var(--golfer-cut);background:#082540;
+}
+:is(.home,.groupModal,.partyProfile) #players .addPerson .ico{width:1em;height:1em;stroke-width:3;color:currentColor}
+:is(.home,.groupModal,.partyProfile) #players .addPerson:is(:hover,:focus-visible,[aria-current]){
+  color:var(--golfer-ink);background:var(--golfer-yellow);filter:none;transform:none;
+}
+:is(.home,.groupModal,.partyProfile) #players .addPerson:is(:hover,:focus-visible,[aria-current]):before{background:var(--golfer-yellow)}
+dialog.groupModal{width:clamp(475px,38vw,720px)}
+dialog.groupModal #players{
+  color:var(--golfer-paper);background:none;border:0;box-shadow:none;
+  font-size:clamp(16px,2.28vh,26px);padding:.15em;
+}
+
+/* Player trading card. */
+dialog.profile{width:clamp(820px,min(78vw,127vh),1320px)}
+dialog.profile .sheet{
+  font-size:clamp(15px,min(1.45vw,2.38vh),25px);gap:.72em;padding:1em 1.5em 1.32em;
+}
+dialog.profile .sheet-top{padding:0;border:0}
+dialog.profile .sheet-top h2{font-size:2.58em}
+dialog.profile .sheet-top .subtle .ico{width:1.62em;height:1.62em;stroke-width:3.4px}
+.profile .golferCard{
+  display:grid;grid-template-columns:34% minmax(0,1fr);gap:3%;align-items:center;
+}
+.profile .playerPortrait .face{
+  display:grid;width:100%;aspect-ratio:1;
+  border:.25em solid #fff6dc;background:var(--tone);
+  box-shadow:inset 0 -.6em 1.7em #06112450,0 .14em .3em #02081750;
+  animation:popChoice .24s ease-out;
+}
+.profile .golferFields :is(label,h3){
+  display:flex;align-items:center;gap:.75em;color:#fff4dd;margin:0 0 .52em;
+  font:770 .98em/1.1 Outfit;letter-spacing:.16em;text-transform:uppercase;
+}
+.profile .golferFields h3{margin-top:1.1em}
+.profile .nameField{
+  --notch:clamp(8px,1.27vh,16px);clip-path:var(--golfer-cut);background:var(--golfer-paper);padding:2px;
+}
+.profile .nameField:focus-within{background:var(--golfer-yellow)}
+.profile .nameField #person{
+  display:block;clip-path:var(--golfer-cut);width:100%;border-radius:0;
+  color:#fff6df;background:var(--golfer-ink);border:0;outline:none;box-shadow:none!important;
+  font:italic 900 2.18em/1.1 Barlow;letter-spacing:.01em;padding:.055em .42em .12em;
+}
+.profile #person::selection{color:var(--golfer-ink);background:#8feafa}
+.profile #error{color:#ffaf93;font-weight:630;margin-top:.2em;font-size:.92em}
+.profile .golferFields .options{gap:.13em;margin:0}
+.profile .golferFields .option{
+  display:grid;grid-template:100%/100%;place-items:center;
+  isolation:isolate;position:relative;box-shadow:none!important;
+  padding:.08em;background:transparent;border:0;border-radius:0;
+}
+.profile .golferFields .faceOption{
+  --notch:.48em;clip-path:var(--golfer-cut);aspect-ratio:.89;
+}
+.profile .golferFields .option:disabled{opacity:.42}
+.profile .golferFields .faceOption:is([aria-pressed=true],:hover:enabled,:focus-visible){
+  background:var(--golfer-yellow);
+}
+.profile .golferFields .faceOption:is([aria-pressed=true],:hover:enabled,:focus-visible):before{
+  content:"";position:absolute;inset:.145em;z-index:-1;clip-path:var(--golfer-cut);
+  background:#092741;
+}
+.profile .golferFields .faceOption:is(:hover:enabled,:focus-visible){
+  background:#8feafa;
+}
+.profile .golferFields .colorOption{
+  padding:.13em;margin:.14em;border-radius:50%;background:#fff5de;
+}
+.profile .golferFields .colorOption:is(:hover:enabled,:focus-visible){background:#8feafa}
+.profile .golferFields .colorOption[aria-pressed=true]{background:var(--golfer-yellow);padding:.21em}
+.profile .colorOption .ico{height:auto;stroke-width:4px;color:#fff6df;filter:drop-shadow(0 1px 2px #001a3377)}
+.profile .row{justify-content:space-between;margin-top:.46em}
+.profile .row>*{flex:none}
+.profile .row .primary{
+  min-width:35%;margin-left:auto;font-size:1.95em;padding:.32em 1em .46em;gap:.35em;
+}
+.profile .row .primary .ico{width:1.05em;height:.72em}
+.profile .row .danger{
+  color:var(--golfer-paper);font:600 1.1em/1.2 Outfit;
+  text-decoration:underline;text-underline-offset:.28em;
+  text-transform:none;background:none;box-shadow:none;border:0;padding:.5em;
+}
+.profile .row .danger:is(:hover,:focus-visible){color:#ffaf93}
+
+/* Keep the whole group beside the active card when editing from the main menu. */
+dialog.profile.partyProfile[open]{
+  width:min(96vw,179vh,1930px);display:grid;grid-template-columns:30% minmax(0,1fr);gap:1.5%;
+  background:none;clip-path:none;box-shadow:none;padding:0;
+}
+dialog.profile.partyProfile:before{
+  content:"";grid-area:1/2;background:var(--golfer-paper);
+  --notch:16px;
+  clip-path:polygon(var(--notch) 0,calc(100% - var(--notch)) 0,100% var(--notch),100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,var(--notch) 100%,0 calc(100% - var(--notch)),0 var(--notch));
+}
+dialog.profile.partyProfile .sheet{
+  grid-area:1/2;margin:2px;min-height:0;
+  font-size:clamp(14px,min(1.33vw,2.36vh),25px);
+  padding:1em 1.38em 1.32em;
+}
+dialog.profile.partyProfile #players{
+  font-size:clamp(14px,min(1.42vw,2.44vh),27px);padding:.78em .9em;
+  align-self:start;max-height:none;
+}
+dialog.profile.partyProfile #players .rosterHead b{display:none}
+dialog.profile.partyProfile #players .rosterHead h2{font-size:1.02em}
+dialog.profile.partyProfile #players .team{gap:.42em}
+dialog.profile.partyProfile #players:has(.team>:nth-child(5)) .team{gap:.32em}
+dialog.profile.partyProfile #players .memberName strong{font-size:1.64em}
+dialog.profile.partyProfile #players .newPlayer{
+  color:var(--golfer-yellow);font:780 .72em/1 Outfit;letter-spacing:.09em;
+  padding-right:.48em;text-transform:uppercase;
+}
+dialog.profile.partyProfile #players [role=status]{
+  font:590 .92em/1.3 Outfit;text-align:center;color:#d6e7ef;
+}
+dialog.profile.partyProfile #players [role=status]:not(:empty){margin-top:.65em}
+dialog.profile.partyProfile #players.pending :is(.member,.addPerson):not([aria-current]){
+  opacity:.55;pointer-events:none;
+}
+
+/* Shared match settings and individual tee selections. */
+dialog.config{width:clamp(830px,62vw,1200px)}
+dialog.config .sheet{
+  font-size:clamp(16px,min(1.42vw,2.3vh),26px);
+  gap:.66em;padding:1em 1.47em 1.26em;
+}
+dialog.config .sheet-top{border:0;padding:0 0 .08em}
+dialog.config .shotDefault{
+  color:var(--golfer-paper);background:#0b304e;padding:.62em .77em;
+  gap:.69em;border-left:.25em solid var(--golfer-yellow);border-radius:0;
+}
+dialog.config .shotDefault h3{
+  font:900 1.48em/1 Barlow;letter-spacing:.014em;
+  text-transform:uppercase;transform:skewX(-11deg);
+}
+dialog.config .quickSet{gap:.4em}
+dialog.config .quickSet button,dialog.config .segments button{
+  border-radius:.14em;border:1px solid #6488a3;background:#06233d;
+  font:645 1em/1.2 Outfit;padding:.43em .78em;color:#fff6dc;
+}
+dialog.config .quickSet button:is(:hover,:focus-visible),
+dialog.config .segments button:is(:hover,:focus-visible){border-color:var(--golfer-yellow)}
+dialog.config :is(.quickSet,.segments) button[aria-pressed=true]{
+  background:var(--golfer-yellow);border-color:var(--golfer-yellow);color:var(--golfer-ink);
+  box-shadow:none;font-weight:770;
+}
+dialog.config .stepper{
+  background:#031d34;padding:.17em .16em;color:var(--golfer-paper);
+  border:1px solid #7393a9;border-radius:.17em;gap:.3em;min-width:auto;
+}
+dialog.config .stepper button{
+  background:#194768;color:var(--golfer-paper);border-radius:.09em;
+  width:1.78em;height:1.78em;
+}
+dialog.config .stepper button .ico{width:1.08em;height:1.08em;stroke-width:2.6}
+dialog.config .stepper button:enabled:hover{background:#265f81}
+dialog.config .stepper input{width:2em;line-height:1.12;font-size:1.23em;font-weight:780;border-radius:0}
+dialog.config .stepper input:focus-visible{outline:2px solid #97ebfd;outline-offset:1px;box-shadow:none!important}
+dialog.config .roundOptions{gap:.7em;padding:.12em .26em;color:var(--golfer-paper)}
+dialog.config .roundOptions>span{color:#c2d7e1;font-size:.97em}
+dialog.config .segments{padding:0;gap:.25em;background:none}
+dialog.config .segments button{min-width:2.6em}
+dialog.config .setHead{
+  border-top:1px solid var(--golfer-line);padding-top:.9em;
+  font:750 .81em/1.2 Outfit;letter-spacing:.13em;color:var(--golfer-paper);
+}
+dialog.config .setHead>:first-child{padding-left:.68em}
+dialog.config .setList:not(.basic) .setRow,
+dialog.config .setList:not(.basic) .setHead{grid-template-columns:minmax(0,1fr) 54%;gap:.83em}
+dialog.config .setList{gap:.34em}
+dialog.config .setRow{background:#11365487;padding:.22em .33em .22em .5em}
+dialog.config .setupPerson{gap:.63em;color:#fff6e0}
+dialog.config .setupPerson .face{width:2.16em}
+dialog.config .setupPerson strong{font-weight:660}
+dialog.config .setRow .segments button{min-width:0;font-size:.925em;padding:.39em .13em}
+dialog.config .row{margin-top:.28em}
+@media(max-height:780px){
+  dialog.config .sheet{gap:.55em;padding-block:.78em .89em}
+  dialog.config .shotDefault{padding:.45em .7em}
+  dialog.config .setList{gap:.26em}
+  dialog.config .setHead{padding-top:.65em}
+  dialog.config .setupPerson .face{width:2.03em}
+}
+@media(max-height:660px){
+  dialog.config .sheet{gap:.37em;padding-block:.7em}
+  dialog.config .setRow{padding-block:.14em}
+  dialog.config .setHead{padding-top:.45em}
+  dialog.config .setupPerson .face{width:1.9em}
+}
+dialog.config #plan{
+ display:flex;align-items:center;gap:.6em;min-height:2.6em;padding:.2em .72em;
+ color:#c9e0ef;background:#0c2c45;font:580 .96em/1.2 Outfit;
+}
+#plan strong{font-weight:710;color:#ffda17;margin-right:auto}
+dialog.config #plan.invalid{background:#3d2d24;color:#ffebc8}
+#plan.invalid span{margin-right:auto}
+dialog.config #plan button{background:#ffe6af;color:#11243a;padding:.42em .7em;border-radius:.15em;font:740 1em/1.2 Outfit}
+dialog.config #plan button:hover{background:#ffdb17}
+dialog.config button.primary:disabled{background:#294765;color:#c1d3e1;box-shadow:none;opacity:1;cursor:default}
+dialog.config .stepper input[aria-invalid=true]{color:#ffca84}

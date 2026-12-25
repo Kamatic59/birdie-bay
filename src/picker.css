@@ -1,0 +1,156 @@
+/* Games use a single landscape illustration per choice. Only the controls
+   change state, so no zoom or horizontal crop kicks in on hover. */
+.gameShelf{--paper:#fff2cd;--gold:#ffda08}
+.gameShelf .top h1{
+  font:800 clamp(24px,calc(2.65*var(--scale)),58px)/1 Outfit;
+  color:var(--paper);letter-spacing:.15em;text-transform:uppercase
+}
+.gameShelf .top h1 i{
+  display:block;width:calc(var(--scale)*3.8);height:1px;background:#fff4d193;
+  margin:0 .24em 0 .09em;transform:none
+}
+.gameShelf .top h1 i:last-child{margin:0 .09em 0 .09em;transform:none}
+.gameShelf .top h1 i:before,.gameShelf .top h1 i:after{display:none}
+.gameShelf .top .pill,.gameShelf .top .tools,.gameShelf #players{
+  background:#061c31f0;border-color:#f9edca54;color:#fff6e3
+}
+.gameShelf #players :is(.rosterHead .ico,.addPerson){color:var(--paper)}
+.gameShelf #players .addPerson{background:#ffd6430b;border-color:#ffdc754a}
+.gameShelf #players .addPerson:hover{background:#ffd6431a;border-color:var(--gold)}
+.gameShelf #players .addPerson .ico{color:var(--gold)}
+.gameShelf #library{
+  container-type:inline-size;border-radius:0;gap:2.2vh;padding-bottom:0;
+  scrollbar-color:#f5e8ca99 #041b3244
+}
+.gameShelf .landscape{
+  --cut:min(2.65cqi,2.35vh);--rim:1px;
+  --outline:#fff1cecd;
+  --shape:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),
+     100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,
+     0 calc(100% - var(--cut)),0 var(--cut));
+  clip-path:var(--shape);background:var(--outline);border:0;border-radius:0;box-shadow:none;
+  height:calc((74vh - 4.4vh)/3 - .25px);display:flex;flex-direction:column;justify-content:center;
+  font-size:min(8cqi,7.5vh);color:var(--paper);transition:background .13s ease
+}
+.gameShelf .landscape:before,.gameShelf .landscape:after{
+  content:"";position:absolute;inset:var(--rim);z-index:-1;clip-path:var(--shape);pointer-events:none
+}
+.gameShelf .landscape:before{
+  background-color:#112a35;background-size:cover;background-position:74% 50%;background-repeat:no-repeat;
+  transition:filter 140ms ease
+}
+.gameShelf .landscape.pic-targets:before{background-position:79% 54%}
+.gameShelf .landscape.pic-drive:before{background-position:83% 42%}
+.gameShelf .landscape:after{
+  background:linear-gradient(90deg,#00182b50,#0015292e 32%,transparent 62%),
+    radial-gradient(ellipse 13% 40% at 97% 94%,#0018297a,transparent)
+}
+.gameShelf .landscape:hover{--outline:#fff5d9;--rim:2px}
+.gameShelf .landscape:hover:before{filter:brightness(1.065)}
+.gameShelf .landscape.expanded,.gameShelf .landscape:has(.banner:focus-visible){
+  --rim:clamp(3px,.51cqi,7px);--outline:var(--gold)
+}
+.gameShelf .landscape.expanded{height:auto;min-height:32.8cqi;padding-block:.35em .42em}
+.gameShelf .landscape.expanded:after{
+  background-image:linear-gradient(80deg,#001529d1 0%,#00172973 38%,transparent 63%),
+    radial-gradient(ellipse 13% 40% at 97% 94%,#0018297a,transparent)
+}
+.gameShelf .landscape .banner{
+  position:static;display:block;background:none;height:auto;overflow:visible;
+  color:inherit;isolation:auto;font-size:inherit;padding:0 5.3%;outline:0;
+  box-shadow:none!important;filter:none;transform:none
+}
+.gameShelf .landscape .banner:after{
+  display:block;content:"";position:absolute;z-index:1;inset:0;background:none
+}
+.gameType{display:flex;align-items:flex-start;flex-direction:column;filter:drop-shadow(0 .045em .05em #001421ad)}
+.sportMark{height:.65em;width:auto;margin:0 0 .045em .07em}
+.gameType strong{
+  display:block;text-transform:uppercase;letter-spacing:-.004em;word-spacing:.065em;white-space:nowrap;
+  font:900 1em/.98 Barlow,sans-serif;transform:skewX(-15deg) scaleX(.955);transform-origin:left
+}
+.gameType .tagline{
+  display:block;font:675 max(16px,.41em)/1.18 Outfit,sans-serif;transform:skewX(-9deg);
+  margin:.18em 0 0 .12em;letter-spacing:-.012em
+}
+.gameFold{
+  position:absolute;right:3.05%;bottom:10%;width:.53em;height:.37em;
+  filter:drop-shadow(0 2px 4px #00121edb);transition:translate .15s ease
+}
+.landscape:hover .gameFold{translate:0 .04em}
+.landscape.expanded .gameFold{transform:rotate(180deg);bottom:auto;top:.48em}
+.gameShelf .landscape .more:not([hidden]){
+  display:flex;align-items:flex-start;flex-direction:column;color:#fff8e6;
+  font-size:inherit;padding:0 5.3%;gap:.45em;margin-top:.11em
+}
+.gameShelf .landscape .more p{
+  font:640 max(16px,.36em)/1.23 Outfit,sans-serif;text-shadow:0 2px 4px #001423;
+  letter-spacing:-.004em
+}
+/* The button keeps a real rectangular hit area and readable independent
+   label. The angled face, pressed bevel and focus line share one contour. */
+.goGame{
+  position:relative;z-index:2;isolation:isolate;color:#061c30;
+  font:900 max(26px,.65em)/1 Barlow,sans-serif;text-transform:uppercase;
+  width:6.6em;height:1.48em;min-height:48px;margin-left:.16em;
+  transform:skewX(-22deg);background:#b26900;border-radius:2px;
+  box-shadow:0 .13em .21em #00132070;transition:translate 80ms ease-out
+}
+.goGame:before{
+  content:"";position:absolute;z-index:-1;inset:0 0 .115em;border-radius:inherit;
+  background:linear-gradient(115deg,#ffce08,#ffe328 72%,#ffcb04);
+  box-shadow:inset 0 .045em #fff2a0,inset 0 -.025em #d79400
+}
+.goMark{display:flex;gap:.25em;align-items:center;transform:skewX(22deg);padding-bottom:.12em}
+.goMark svg{fill:currentColor}
+.goMark .goArrows{width:1em}
+.goMark .speedBars{position:absolute;left:-.84em;width:.67em;opacity:0;transition:opacity 90ms}
+.goMark{font-style:italic}
+.goGame:is(:hover,:focus-visible):enabled{
+  transform:skewX(-22deg);filter:none;outline:.065em solid #bcf7ff;outline-offset:.08em;
+  box-shadow:0 0 0 .1em #061c30,0 .13em .3em #00132080!important
+}
+.goGame:is(:hover,:focus-visible) .speedBars{opacity:1}
+.goGame:enabled:active{
+  translate:0 .085em;transform:skewX(-22deg);box-shadow:none!important;filter:none
+}
+.goGame:active:before{background:#ffab0d;bottom:.035em}
+.goGame:active .goMark{padding-bottom:.035em}
+.goGame:active .speedBars{opacity:0}
+
+/* Keep room for the unreleased courses and challenges at the foot of the shelf. */
+.gameShelf #library .landscape .banner{height:auto}
+.gameShelf #library:has(.pic-gold){gap:2.2vh}
+.gameShelf #library:has(.pic-gold) .landscape:not(.expanded){
+  height:calc((74vh - 9vh - 6.6vh)/3 - .25px);font-size:min(7.4cqi,6.55vh)
+}
+.gameShelf .landscape.pic-course:not(.expanded){height:calc(34.6vh - .5px)}
+.gameShelf #library:has(.pic-course.expanded) .stub{min-height:9vh;flex:1}
+.gameShelf .pic-course .holeLengths{display:inline-block;margin-top:.25em;color:var(--paper);letter-spacing:.04em}
+.gameShelf .landscape:is(.pic-course,.pic-gold,.pic-ladder,.pic-zone):after{
+  background-image:linear-gradient(90deg,#001326ad,#00142855 36%,transparent 70%)
+}
+.gameShelf .landscape:is(.pic-course,.pic-gold,.pic-ladder,.pic-zone).expanded:after{
+  background-image:linear-gradient(90deg,#001326e6,#00142894 43%,transparent 79%)
+}
+.gameShelf .stub{
+  --corner:min(2.3cqi,1.9vh);
+  --trim:polygon(var(--corner) 0,calc(100% - var(--corner)) 0,100% var(--corner),
+    100% calc(100% - var(--corner)),calc(100% - var(--corner)) 100%,var(--corner) 100%,
+    0 calc(100% - var(--corner)),0 var(--corner));
+  position:relative;isolation:isolate;border:0;border-radius:0;clip-path:var(--trim);
+  background:#a4bcc24a;color:#c6d7dc;font-size:min(4.8cqi,4.6vh);padding-inline:5.3%
+}
+.gameShelf .stub:before{
+  content:"";position:absolute;z-index:-1;inset:1px;clip-path:var(--trim);
+  background:linear-gradient(110deg,#0c2b41,#071e32e0 72%),
+    repeating-linear-gradient(110deg,#355869 0 1.5px,#071c32 1.5px 10px)
+}
+.gameShelf .stub strong{
+  font:900 1em/1 Barlow,sans-serif;transform:skewX(-15deg);letter-spacing:.015em;text-transform:uppercase
+}
+.gameShelf .stub b{
+  display:flex;align-items:center;gap:.58em;color:#bad0d7;background:none;padding:0;
+  font:700 max(14px,.45em)/1 Outfit,sans-serif;text-transform:uppercase;letter-spacing:.13em
+}
+.gameShelf .stub b svg{width:1em;height:1.15em}

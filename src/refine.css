@@ -1,0 +1,177 @@
+/* Keep the illustrated wordmark as the signature. All controls and live
+   information use the same upright, variable-weight typeface. */
+:root{
+  --ink:#0e2839;--deep:#081e30;--glass:#071e30eb;--lime:#caf77e;
+  --fine:1px solid #cee5ee40;--curve:clamp(8px,.72vw,15px);
+  --elevation:0 .35em 1.2em #03141e30;
+}
+body{font-weight:530}
+h1,h2,h3,.words strong,.blurb strong,.boardHead span,.config .sheet-top h2,.resultsBoard h2,.victory h3,.stub strong{
+  font-family:Outfit,sans-serif;font-weight:660;letter-spacing:-.025em;text-transform:none;text-shadow:none
+}
+.ico{stroke-width:2}
+.party,.tools .round,.top .pill,.gameBar .pill,.sheet-top .round,#connection .linkState,
+.primary,.secondary,.shootButton,.blurb b,.tapStart span{
+  border-radius:.42em;box-shadow:none;font-weight:600
+}
+.primary,.shootButton,.blurb b,.tapStart span{background:var(--lime);color:var(--deep)}
+.secondary{background:#e9eff2}
+.pill .ico:first-child{transform:none}
+.pill .ico,.tools .ico{width:1.16em;height:1.16em}
+.top .tools,.titleScene .tools{gap:0;background:var(--glass);border:var(--fine);border-radius:var(--curve)}
+.top .tools .round,.titleScene .tools .round{background:none;border:0}
+.top .tools .round:hover,.titleScene .tools .round:hover{background:#d3ebff18}
+.top .tools .round:hover .ico,.titleScene .tools .round:hover .ico{color:var(--lime)}
+:is(.primary,.secondary,.shootButton,.pill,.tools .round,.party,.addPerson):enabled:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.primary:enabled:hover,.shootButton:enabled:hover{background:#d7ff99}
+.exitMatch .primary,.exitMatch .primary:enabled:hover{background:#af3440;box-shadow:none}
+.face,.course .member .face,.face svg{box-shadow:none;filter:none}
+button:focus-visible,input:focus-visible{outline:2px solid #155d52;outline-offset:2px;box-shadow:0 0 0 5px #ecffc7!important}
+
+/* The opening and menu keep their low-poly art in the foreground. */
+.titleFloat{font-size:min(8.55vw,15vh);top:8.4vh}
+.wordMark{filter:drop-shadow(0 .04em .07em #0215227d)}
+.wordMark b,.logo b{-webkit-text-stroke:.077em #071e30}
+.wordMark b:before,.wordMark b:after,.chevrons,.t4,.t5,.t6,.tapStart span:after,.shootButton:after{display:none}
+.wordMark b+b,.logo b+b{color:#ffda59}
+.tapStart{top:76%;font:600 clamp(23px,calc(2.1*var(--scale)),48px) Outfit;text-transform:none;letter-spacing:0}
+.tapStart span{transform:none;padding:.63em 1.35em;gap:.65em;box-shadow:var(--elevation);animation:none}
+.tapStart .ico{background:var(--deep);height:1.18em;width:1.18em;color:var(--lime);padding:.2em}
+.tapStart:hover span,.launchBay:focus-visible .tapStart span{outline:2px solid white;outline-offset:4px}
+.hub .logo{font-size:min(2.95vw,5.05vh);filter:drop-shadow(0 .03em .08em #01162566)}
+.party .ico{background:transparent;color:var(--lime);padding:.06em}
+.party b{font-weight:550}
+.party .face{border-width:1px}
+.destination{--line:1px;border-color:#d2eeff77;box-shadow:0 1.3vh 2vw #010f2126}
+.destination.chosen{box-shadow:0 0 0 1px var(--lime)}
+.railName,.hubDeck:not(:has(.chosen)) .railName{
+  font:620 min(2.42vw,4.35vh)/1.1 Outfit;letter-spacing:.053em;text-shadow:0 1px 6px #03132580
+}
+.railName .ico{width:1.12em;height:1.12em}
+.blurb{text-shadow:0 1px 3px #00112452}
+.blurb strong{font-size:min(3.24vw,5.64vh)}
+.blurb span{font-weight:480}
+.blurb b{font-size:min(1.42vw,2.64vh)}
+.sweep{background:linear-gradient(118deg,#0c4050,#081d30);border-right-width:.6vw}
+
+/* Lobby. Let each illustration carry its own color against quieter surfaces. */
+.top h1{font-size:clamp(36px,calc(var(--scale)*3.45),84px);text-shadow:0 2px 10px #031e30a6}
+.top h1 i{display:none}
+.home #players,.course #players{background:var(--glass);box-shadow:var(--elevation)}
+.home .rosterHead{border-width:1px}
+.rosterHead h2{font-size:1.28em}
+.home .rosterHead b{font-weight:540;background:#fff1}
+.home .member,.groupModal .member{border-radius:.34em;border:1px solid transparent}
+.home .member{background:#ffffff0d}
+.home .member:hover{background:#ffffff18;border-color:#ffffff47}
+.memberName strong,.setRow strong,.placeRow strong,.holeTable strong{font-weight:610}
+.home .addPerson{border:var(--fine);border-radius:.34em;color:var(--lime);font-weight:580;background:#caf77e0b}
+.poster{border:var(--fine);box-shadow:var(--elevation);background:#0a2438}
+.poster:is(:hover,:focus-within,.expanded){box-shadow:var(--elevation);border-color:var(--lime)}
+.banner{background:linear-gradient(113deg,color-mix(in srgb,var(--c1) 55%,#112d42) 28%,#0a2034 100%)}
+.banner:before,.banner:after{display:none}
+.words,.words strong,.pic-ladder .words strong,.pic-course .words strong{text-shadow:none}
+.words{font-weight:480;color:#e2edf1}
+.words strong,.pic-ladder .words strong,.pic-course .words strong{font-size:1.82em;color:white}
+.disclose,.expanded .disclose{border-radius:.4em;background:transparent;border:1px solid #ffffff45}
+.expanded .disclose{color:var(--lime);border-color:#dbff94a1}
+.more:not([hidden]){color:#f1f6f8;gap:1em}
+.more p,.sheet p{font-weight:475}
+.more small{color:#b8cfdb;font-weight:510}
+.more .primary{font-size:1.18em}
+.stub{background:#081f32de;border:var(--fine)}
+.stub b{font-weight:520;background:#ffffff12;color:#d4e3ea}
+.stub strong{font-size:.89em}
+
+/* Game art is a 3:4 cover, including the fairway below each ball. Give the
+   cover a full-height column so the framing stays constant during hover. */
+.poster:is(.pic-targets,.pic-drive,.pic-edge) .banner{
+  padding-left:0;justify-content:flex-start;gap:4.6%
+}
+.poster:is(.pic-targets,.pic-drive,.pic-edge) .picture{
+  position:static;flex:0 0 auto;width:auto;height:100%;aspect-ratio:3/4;
+  background-position:center;background-size:contain;background-repeat:no-repeat;clip-path:none
+}
+.poster:is(.pic-targets,.pic-drive,.pic-edge) .disclose{margin-left:auto}
+
+/* Shared sheets and controls. */
+dialog,.sheet{border-radius:14px}
+.sheet-top h2,.config .sheet-top h2,.resultsBoard h2{font-size:clamp(25px,3.65vh,31px)}
+.sheet h3{font-weight:610}
+.segments,.stepper,.segments button,.stepper button,.statGrid div,.placeRow,.option.faceOption{border-radius:7px}
+.segments,.shotDefault .stepper button,.sheet .note{background:#eaf0f3}
+.segments button,.quickSet button,.roundOptions,.stepper input,.idline label,input[type=text]{font-weight:600}
+.segments [aria-pressed=true],.toggle[aria-checked=true]{background:#126355;box-shadow:none}
+.shotDefault,.statHero,.victory{background:linear-gradient(112deg,#0a2237,#104b52);border-radius:9px;box-shadow:none}
+.shotDefault h3{font-size:22px}
+.shotDefault h3+p{font-weight:470}
+.shotDefault .stepper,.stepper button{box-shadow:none}
+.setHead,.rankHead,.statHero small,.victory small{font-weight:650;letter-spacing:.065em}
+.option[aria-pressed=true]{border-color:#106255;background:#f1ffda}
+.statGrid div{font-weight:530;background:#f2f6f8;border:1px solid #dee7ea}
+.statHero strong,.statGrid strong,.placeRow b,.holeTable b:last-child{font-weight:650}
+.statHero div:last-child strong,.victory small{color:var(--lime)}
+.victory .prize{width:112px;filter:none}
+.victory>div+div{text-shadow:none}
+.victory .face{box-shadow:none;border:2px solid #ffffffec}
+.victory .confetti{opacity:.48}
+.placeRow,.holeTable>div:not(:first-child){background:#f0f5f7;border-radius:7px}
+.rankList .placeRow:has(.m1){background:#e8f6db;box-shadow:none}
+
+/* In play, reserve the brightest surface for the current golfer. */
+.gameBar h1{
+  font-size:clamp(23px,calc(2.15*var(--scale)),53px);background:var(--glass);
+  height:var(--round);padding:0 .8em;border-radius:var(--curve);border:var(--fine);box-shadow:none
+}
+#roundInfo,#connection .linkState,.world-label{
+  box-shadow:none;font-weight:550;background:var(--glass);border:var(--fine);border-radius:.39em
+}
+#roundInfo{top:calc(3.4vh + var(--round) + .5em)}
+.world-label:after{border-top-color:#0b2336db}
+.world-label.goal-tag:after{border-top-color:var(--lime)}
+.boardHead{text-shadow:none;font-size:1.22em;gap:.38em}
+.boardHead .ico:first-child{transform:none;filter:none}
+.boardHead b{font-size:.56em;color:#c2d4de;letter-spacing:.05em;font-weight:600}
+.course .team{gap:.32em}
+.course .member{border:1px solid transparent;border-radius:.31em;background:#ffffff0c;padding-right:.55em}
+.course .member:before,.m1:before{display:none}
+.course .member:hover{background:#ffffff18;border-color:#ffffff54}
+.course .member.up{background:#c9f3801c;color:white;border-color:#d9ffa778;box-shadow:inset .18em 0 var(--lime)}
+.course .up .memberName strong,.course .up .score{color:var(--lime)}
+.course .memberName .remaining,.course .up .memberName .remaining,.previewSwitch{color:#d3e2ea;font-weight:500}
+.course .memberName .remaining{font-size:max(.84em,12px)}
+.course .score,.course .up .score{font:650 1.53em/1.1 Outfit;letter-spacing:-.025em;text-shadow:none}
+.course .member .score.long{font-size:1.22em}
+.course .member .face{border-width:1px}
+.up .shotRail:after{background:var(--lime)}
+.course .shotRail{height:2px}
+.medal,.medal:is(.m1,.m2,.m3){transform:none;box-shadow:none;border:0;font-weight:650;border-radius:.28em}
+.m1{color:#4f360c;background:#f7d075}
+.m2{color:#203846;background:#d1e0e8}
+.m3{color:#53331d;background:#e8b696}
+#turn,.upNow,.complete,.upNext,.lastUp,.statStrip,#liveStats,.payoff{border-radius:var(--curve)}
+#turn{background:var(--glass);padding:0;border:0;box-shadow:var(--elevation);overflow:hidden}
+.upNow,.complete{background:var(--lime)}
+#turn .pill{background:none;color:#fff;border-radius:0;font-weight:570}
+#turn .pill:hover{background:#ffffff18}
+.openMeter{border-radius:.36em}
+.upNext,.lastUp{background:none;color:white}
+#turn .upNext small{color:#b9d3df}
+.turnMeter,.lastUp,.complete,#turn strong,#turn small{font-weight:640}
+.turnMeter{border-left-width:1px}
+.turnMeter i{box-shadow:none;border-width:1px}
+.turnMeter i.ready{outline-color:#1b6056;background:white}
+.statStrip,#liveStats{background:#081e31f7;font-weight:510;color:#c7dae4;box-shadow:var(--elevation)}
+.statStrip strong,#liveStats strong{font-weight:640}
+.statStrip .resultOwner,.resultOwner strong,.liveTag,.payoff b{color:var(--lime)}
+.statStrip b{font-weight:600;border-radius:.4em}
+.statStrip:enabled:hover{border-color:var(--lime)}
+.payoff{font:600 min(1.7vw,3vh)/1.2 Outfit;background:var(--glass);border:var(--fine);box-shadow:var(--elevation);animation:showUp .28s ease-out}
+.payoff b{font-weight:650}
+@media(max-width:1140px){
+  .boardHead{font-size:1.14em}
+  .course .member{padding-right:.4em}
+  .course .score,.course .up .score{font-size:1.36em}
+  .course .memberName strong{font-size:max(1em,14px)}
+  .boardHead b{font-size:max(.56em,10px)}
+}

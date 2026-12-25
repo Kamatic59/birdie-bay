@@ -1,0 +1,65 @@
+.hub{background:#0b4a83;isolation:isolate}
+.hub:before{content:"";position:absolute;inset:-8px;z-index:-1;background-size:cover;background-position:center;filter:blur(3px) brightness(.53);opacity:.79}
+.hub .top{top:4.7vh;justify-content:space-between;pointer-events:auto}
+.hub .logo{position:absolute;left:50%;translate:-50% 0;gap:.04em;font-size:min(2.7vw,4.9vh)}
+.logo[data-act=title]{gap:0}
+.party{padding:.25em .88em .3em .35em;gap:.65em;border-radius:5em;color:white;background:#0c3065e0;border:2px solid #ffffff91;box-shadow:0 .22em 0 #06245273;font:800 clamp(15px,1.44vw,36px) Outfit}
+.party .face{width:2.35em;border:2px solid white}
+.party .face+.face{margin-left:-1.32em}
+.party b{font-weight:400}
+.party .ico{padding:.13em;border-radius:2em;color:#0d3366;background:#ffdf24}
+.groupModal{width:min(490px,86vw)}
+.groupModal #players{padding:2px;border:0;border-radius:0;box-shadow:none;font-size:17px}
+.groupModal .rosterHead{display:none}
+.hubDeck{position:absolute;top:22%;height:68%;left:8%;width:84%;display:flex;gap:clamp(7px,.92vw,22px);transform:skew(-9deg)}
+.destination{--line:clamp(3px,.31vw,8px);position:relative;isolation:isolate;min-width:0;flex:1 1 0;display:block;height:100%;overflow:hidden;border:var(--line) solid #fff;border-radius:clamp(16px,1.55vw,36px);background:#142f3d;color:white;transition:flex-grow .31s cubic-bezier(.23,.7,.28,1),border-color .18s,box-shadow .24s,translate .24s;box-shadow:0 .66vh 0 #082f65,0 1vh 1.6vw #03144450}
+.destination:enabled:hover,.destination:enabled:active{transform:none;filter:none}
+.destination.chosen{flex-grow:1.38;box-shadow:0 .66vh 0 #b67800,0 1.6vh 3vw #05194060;border-color:#ffea50;z-index:2}
+.hubPhoto,.hubShade{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hubPhoto{inset:-4% -6vh;transform:skew(9deg) scale(1.025);background-position:center;background-size:cover;transition:transform .55s ease,filter .35s;filter:saturate(1.02) brightness(.97)}
+.hubPhoto canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h-course .hubPhoto{background-image:var(--hub-course)}
+.h-practice .hubPhoto{background-image:var(--hub-practice)}
+.h-games .hubPhoto{background-image:var(--hub-games)}
+.h-challenges .hubPhoto{background-image:var(--hub-challenges)}
+.chosen .hubPhoto{transform:skew(9deg) scale(1.01);filter:saturate(1.08) brightness(1.04)}
+.hubShade{background:linear-gradient(#03163607 3%,#071c4a19 22%,#0613359c 60%,#061335f5 100%)}
+.hubDeck .chosen .hubShade{background:linear-gradient(transparent 33%,#04193333 45%,#03162fbc 67%,#03162fee 95%)}
+.railName{position:absolute;white-space:nowrap;left:50%;bottom:6%;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;text-transform:uppercase;display:flex;gap:.42em;align-items:center;font:900 min(2.52vw,4.68vh)/1 Barlow;letter-spacing:.005em;text-shadow:0 .06em .12em #082450;transition:opacity .17s .23s,translate .33s .15s}
+.railName .ico{color:var(--accent);transform:rotate(90deg);width:1.14em}
+.chosen .railName{opacity:0;translate:-55px 0;transition:opacity .1s,translate .17s}
+.hubDeck:not(:has(.chosen)) .railName{font-size:min(3vw,5.1vh);bottom:7%}
+.blurb{position:absolute;display:flex;align-items:flex-start;flex-direction:column;bottom:7%;left:10%;width:min(20.8vw,44vh);transform:skew(9deg);opacity:0;translate:0 12px;transition:opacity .1s,translate .16s;white-space:normal;text-align:left;gap:1.06vh;text-shadow:0 .18em .2em #00193e80}
+.chosen .blurb{opacity:1;translate:0;transition:opacity .19s .09s,translate .24s .08s}
+.blurb strong{font:900 min(3.65vw,6.7vh)/1 Barlow;letter-spacing:-.025em;white-space:nowrap}
+.blurb span{font-weight:900;font-size:min(1.42vw,2.7vh);line-height:1.28}
+.blurb b{display:flex;align-items:center;gap:.6em;background:#ffe024;text-shadow:none;box-shadow:0 .18em #ff9900;color:#112e62;border-radius:5em;font:800 min(1.6vw,3vh) Outfit;padding:.55em 1em .59em 1.15em;margin-top:1.1vh}
+.blurb .ico{height:1.08em}
+.hub.arrive .destination{animation:riseTile .53s calc(.13s + var(--d)) cubic-bezier(.2,.78,.27,1.11) backwards}
+@keyframes riseTile{from{opacity:0;translate:0 42%}to{opacity:1;translate:0}}
+.home .mainMenu{font-size:clamp(14px,1.43vw,32px);pointer-events:auto;height:var(--round)}
+.poster.pic-course{--c1:#378d18;--c2:#008372;--dark:#004435}
+.poster.pic-course .picture{background-image:var(--hub-course);background-position:center 58%}
+.poster.pic-gold .picture{background-image:var(--hub-games);background-position:center 79%}
+.poster.pic-ladder .picture{background-image:var(--hub-practice);background-position:center 48%}
+.poster.pic-zone .picture{background-image:var(--hub-challenges);background-position:center 58%}
+.poster.pic-gold{--c1:#ff930a;--c2:#e75008;--dark:#a64204}
+.poster.pic-ladder{--c1:#9262fc;--c2:#5228c4;--dark:#43089c}
+.poster.pic-zone{--c1:#00afdc;--c2:#005dc8;--dark:#004580}
+.pic-ladder .words strong,.pic-course .words strong{font-size:1.9em}
+.stub{display:flex;align-items:center;justify-content:space-between;background:repeating-linear-gradient(125deg,#ffffff0c 0 16px,transparent 16px 30px),#06265bc9;border:3px solid #e7f4ffbd;color:#fff;font:800 min(2.45vw,4.1vh) Outfit;padding:0 5%;border-radius:var(--curve);min-height:14vh}
+.stub b{font:1000 .56em Outfit;background:#ffffff26;padding:.48em .92em;border-radius:50px}
+#library:has(.pic-course) .banner{height:29vh}
+#library:has(.pic-course) .stub{min-height:17.5vh}
+.practice .medal,.course.course:not(.poster):has(.openMeter) .medal,.screen:has(.openMeter) .shotRail{display:none}
+.holeTable{display:grid;gap:6px}
+.holeTable>div{display:grid;grid-template-columns:1fr 10% 10% 10% 13%;gap:6px;align-items:center;padding:6px 12px;border-radius:14px;text-align:center;background:color-mix(in srgb,var(--tone) 12%,white)}
+.holeTable>div:first-child{color:#51698c;font-size:15px;padding:3px 12px}
+.holeTable.practiceTable>div{grid-template-columns:1fr 12% 20% 18%}
+.holeTable strong{display:flex;gap:9px;align-items:center;overflow:hidden}
+.holeTable .face{width:2.3em}
+.holeTable b:last-child{font-weight:1000}
+.shotRail{pointer-events:none}
+.openMeter{padding:.54em .85em;background:#fffffa93;border:none;border-radius:20px}
+.holeTable+.row button,.resultsBoard .row button{font-size:20px;padding-inline:.65em}
+@media(max-width:1050px){.top .tools{gap:6px}.top .tools .round{width:38px;height:38px;font-size:17px}}

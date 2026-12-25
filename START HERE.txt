@@ -1,0 +1,42 @@
+BIRDIE BAY  /  DESKTOP EDITION
+
+PLAY ON THE NEW PC
+
+1. Right-click the downloaded ZIP and choose Extract All. Put the extracted
+   folder somewhere permanent, such as Documents.
+2. In the extracted project folder, open Birdie-Bay.html in Chrome or Edge.
+   The game runs offline. No installer, server or developer tools are needed.
+3. Choose Practice, then Test shot. Watch the ball land and open Stats.
+   Tracker offline is expected until a receiver is connected.
+4. Use the full-screen button for the simulator display. If you see no 3D
+   scene, check that your browser has graphics acceleration and WebGL 2.
+
+The new PC starts with one player. Names, hats, colors and settings are
+saved in the browser on each PC. Keep using the same file and browser.
+
+CONTINUE DEVELOPMENT
+
+Keep this entire folder. The HTML file already contains the playable build.
+Edit the source under src, then run the following in this folder with Node.js.
+The included build and test scripts have no npm dependencies.
+
+    node test-round.cjs
+    node build.cjs
+
+The build replaces Birdie-Bay.html. Refresh the browser after rebuilding.
+
+For real shots, start with "Hook up the data later" in README.md and the
+window.BirdieBay interface in src/adapter.js. Device communication and
+hardware scoring for games and challenges still need a separate receiver.
+
+FOLDER GUIDE
+
+  README.md                     Play, build and shot data instructions
+  WORKFLOW.md                   Design decisions and research links
+  src                           Editable game, UI, physics and adapter
+  lib, fonts, art               Local dependencies, licenses and artwork
+  design/Course-Art.html        Reference art and all eight playable scenes
+  design/Birdie-Bay-Audit.html  Match audit with before-and-after screenshots
+  design/screenshots            App walkthrough
+  design/archive                Earlier title concepts, unused in the app
+  SHA256SUMS.txt                Checksums for the original package contents

@@ -1,0 +1,255 @@
+/* Birdie Bay • live scores. Match the lobby's printed signs without closing
+   down the middle of the range. Keep turn order fixed as ranks change. */
+:is(.screen.course,.resultsBoard,.stats){
+ --matchPaper:#fff5da;
+ --matchInk:#061a30;
+ --matchGold:#ffda09;
+ --matchSun:linear-gradient(110deg,#ffdf18,#ffd308);
+ --matchSea:linear-gradient(120deg,#0a263d 0%,#041a30 68%,#05172b);
+}
+.course :is(#roundInfo,#shotNote,#players,#turn,.statStrip,#liveStats,.payoff,.member.up),
+.resultsBoard :is(.victory,.placeRow,.holeTable>div),.stats :is(.statHero,.statGrid div){
+ --clip:polygon(0 var(--cut),var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+}
+.course .gameBar h1{
+ background:none;border:0;box-shadow:none;padding:0;text-transform:uppercase;
+ font:900 clamp(30px,calc(3.28*var(--scale)),82px)/1 Barlow;
+ transform:translateX(-50%) skewX(-13deg);
+ letter-spacing:.005em;color:var(--matchPaper);-webkit-text-stroke:.096em var(--matchInk);paint-order:stroke fill;
+ text-shadow:0 .085em var(--matchInk),0 .13em .2em #02152980;
+}
+.course .gameBar button,.course #connection .linkState,.course #turn .pill{
+ background:var(--matchSea);border:2px solid var(--matchPaper);border-radius:.21em;
+ color:var(--matchPaper);box-shadow:0 .13em 0 #07172fa0;
+ font-family:Barlow;font-weight:900;letter-spacing:.012em;text-transform:uppercase;
+ transform:skewX(-13deg);
+}
+.course .gameBar .pill,.course #connection .linkState{font-size:clamp(17px,1.63vw,39px)}
+.course .gameBar [data-act="exit"]{margin-left:.21em}
+.course .gameBar .tools .pill{padding-inline:.72em;gap:.34em}
+.course .gameBar .tools{margin-right:.21em}
+.course .gameBar .ico,.course #connection .linkState .ico{transform:skewX(13deg);color:inherit}
+.course .gameBar button:enabled:hover,.course #connection .linkState:enabled:hover,.course #turn .pill:enabled:hover{
+ color:var(--matchGold);border-color:var(--matchGold);transform:translateY(-2px) skewX(-13deg);
+}
+.course #roundInfo,.course #shotNote:not(:empty):not(:has(.payoff)){
+ background:#061a30ee;color:var(--matchPaper);border-radius:.16em;
+ font-weight:700;box-shadow:none;--cut:.4em;clip-path:var(--clip);
+}
+.course #connection{left:var(--pad);width:var(--side);bottom:3.5vh}
+.course #connection .linkState{max-width:96%;padding:.5em .8em;gap:.4em}
+.course #connection .linkState .ico{color:var(--matchGold)}
+.online.course #connection .linkState .ico{color:#62ead6}
+
+/* Paper keyline wraps all eight edges, including the diagonal cuts. */
+.course :is(#players,#turn,.statStrip,#liveStats,.payoff){
+ --cut:.82em;--rule:clamp(1.5px,.14vw,3px);
+ isolation:isolate;background:var(--matchPaper);border:none;border-radius:0;
+ color:var(--matchPaper);box-shadow:none;clip-path:var(--clip);
+}
+.course :is(#players,#turn,.statStrip,#liveStats,.payoff)::before{
+ content:"";position:absolute;inset:var(--rule);clip-path:var(--clip);
+ background:var(--matchSea);z-index:-1;pointer-events:none;
+}
+.course #players{
+ font-size:clamp(12px,min(1.23vw,2.17vh),32px);
+ max-height:71.8vh;padding:.52em .56em .61em;
+}
+.course .boardHead{
+ font:900 1.57em/1 Barlow;gap:.31em;
+ color:var(--matchPaper);padding:.12em .24em .41em;
+ border-bottom:1.5px solid #fff5daed;margin:.06em .15em .22em;
+}
+.course .boardHead span{font:inherit;text-transform:uppercase;letter-spacing:.005em}
+.course .boardHead span,.course .score,.course .memberName strong,.course .medal,
+.course #turn strong,.course #turn small,.course .lastUp,.course .statStrip strong,.course #liveStats strong,
+.resultsBoard .medal,.resultsBoard .placeRow b,.resultsBoard .victory h3,.stats .statHero strong,.stats .statGrid strong{
+ display:block;transform:skewX(-12deg);
+}
+.course .boardHead .ico:first-child,.course .boardHead:enabled:hover,.course .boardHead .ico:last-child{color:var(--matchGold)}
+.course .boardHead .ico:first-child{width:1.15em;height:1.15em}
+.course .boardHead b{font:800 .52em/1 Outfit;color:inherit;letter-spacing:.035em}
+.course.edge .boardHead,.course.drive .boardHead{font-size:1.46em}
+.course.edge .boardHead b,.course.drive .boardHead b{font:900 .6em/1 Barlow;letter-spacing:.04em}
+.course .boardHead .ico:last-child{height:.65em;width:.65em}
+.course .team{gap:0}
+.course .member,.course .member.finished,.course .member:hover{
+ position:relative;padding:.42em .48em .52em .6em;border:0;border-radius:0;
+ color:var(--matchPaper);background:none;box-shadow:none;
+}
+.course .member+.member:not(.up)::before{
+ display:block;content:"";position:absolute;inset:0 .48em auto;height:1px;
+ background:#fff5dab0;mask-image:none;
+}
+.course .member.up+.member::before{visibility:hidden}
+.course .member:not(.up):hover{background:#ffffff15}
+.course .member.up{
+ --cut:.5em;clip-path:var(--clip);background:var(--matchSun);box-shadow:none;color:var(--matchInk);
+}
+.course .member.up::after{
+ content:"";position:absolute;width:.47em;height:.8em;top:calc(50% - .4em);left:.29em;
+ clip-path:polygon(0 0,100% 50%,0 100%);background:var(--matchInk);pointer-events:none;
+}
+.course .pickMember{gap:.47em;padding-left:.24em}
+.course .member .face{width:3.22em;border:.1em solid var(--tone);box-shadow:0 0 0 .09em var(--matchInk)}
+:is(.course,.resultsBoard,.stats) .face .portraitSprite{width:121%;justify-self:center}
+.course .member .face .portraitSprite{width:130%}
+.course .member:has(:focus-visible){outline:2px solid var(--matchGold);outline-offset:-2px}
+.course .member.up:has(:focus-visible){outline-color:var(--matchInk)}
+.course .memberName strong,.course .up .memberName strong{
+ font:900 1.37em/1.08 Barlow;color:inherit;letter-spacing:.01em;text-transform:uppercase;
+ padding-left:.06em;padding-right:.1em;
+}
+.course .memberName .remaining,.course .up .memberName .remaining{
+ font-weight:650;color:inherit;font-size:max(12px,.83em);line-height:1.26;letter-spacing:.005em;
+}
+.course .member .score,.course .member.up .score{
+ color:inherit;font:900 1.93em/1 Barlow;letter-spacing:.012em;text-shadow:none;margin-right:.04em;
+}
+.course .member .score.long,.course .member.up .score.long{font-size:1.46em}
+.course .shotRail{left:5.68em;bottom:-.26em;height:.13em;right:.08em;background:#ffffff1a}
+.course .up .shotRail{background:#061a3024}
+.course .up .shotRail:after{background:var(--matchInk)}
+.course .shotRail:after{background:var(--tone)}
+:is(.course,.resultsBoard) .medal{
+ display:grid;color:inherit;font:900 1.49em/1 Barlow;min-width:.92em;height:auto;
+ background:none;border:0;box-shadow:none;text-align:center;
+}
+:is(.course,.resultsBoard) .medal::before{display:none}
+.course .previewSwitch{color:var(--matchPaper);font-weight:700;margin:.23em auto 0}
+.course .previewSwitch:is(:hover,[aria-pressed=true]){color:var(--matchGold)}
+.course #players:has(.member:nth-child(6)){font-size:clamp(11px,min(1.22vw,2.12vh),32px)}
+.course .team:has(.member:nth-child(6)) .member{padding-block:.32em .44em}
+
+/* Lower third. The on-deck golfer and shot meter are always visible. */
+.course #turn{padding:var(--rule);align-items:stretch;--cut:.62em}
+.course #turn :is(.upNow,.upNext,.lastUp,.complete){border-radius:0;background:none;box-shadow:none;line-height:1.1}
+.course #turn .upNow{
+ background:var(--matchSun);color:var(--matchInk);padding:.46em 1.35em .46em .7em;
+ clip-path:polygon(0 var(--cut),var(--cut) 0,calc(100% - .9em) 0,100% 50%,calc(100% - .9em) 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+}
+.course #turn .upNext,.course #turn .lastUp{color:var(--matchPaper)}
+.course #turn .lastUp{font:900 1.15em Barlow;align-self:center;text-transform:uppercase;margin-right:.35em}
+.course #turn strong{font:900 1.57em/1.1 Barlow;color:inherit;text-transform:uppercase;padding-inline:.05em .12em}
+.course #turn .upNext strong{font-size:1.33em}
+.course #turn small,.course #turn .upNext small{font:900 .8em/1.16 Barlow;color:inherit;letter-spacing:.045em}
+.course #turn .turnMeter{border-color:#061a3055;font-weight:750}
+.course #turn .turnMeter i{background:none;border:2px solid var(--matchInk);box-shadow:none}
+.course #turn .turnMeter .spent{background:var(--matchInk)}
+.course #turn .turnMeter .ready{background:var(--matchPaper);outline-color:var(--matchInk)}
+.course #turn .complete{background:none;gap:.68em;padding:.6em 1em}
+.course #turn .complete .pill{font-size:1.13em}
+.course #shotTools{right:2.1vw}
+.course .shootButton,.course .shootButton:enabled:hover{
+ display:flex;gap:.34em;font:900 clamp(20px,2.05vw,46px)/1 Barlow;text-transform:uppercase;
+ color:var(--matchInk);background:var(--matchSun);border:0;border-radius:.2em;letter-spacing:.01em;
+ box-shadow:inset 0 .07em #fff4a6,0 .16em #c77c07,0 .28em 0 #061a305c;
+ padding:.45em .67em;transform:skewX(-14deg);
+}
+.course .shootButton .speedBall{width:1.9em;height:1.2em;transform:skewX(14deg)}
+.course .shootButton:after{
+ display:block;position:static;content:"";background:currentColor;width:.88em;height:.82em;animation:none;
+ clip-path:polygon(0 0,29% 0,61% 50%,29% 100%,0 100%,32% 50%,0 0,40% 0,68% 0,100% 50%,68% 100%,40% 100%,72% 50%,40% 0);
+ transform:skewX(14deg);rotate:0;transition:translate .18s ease;
+}
+.course .shootButton:enabled:hover{transform:translateY(-2px) skewX(-14deg)}
+.course .shootButton:enabled:hover:after{translate:.12em 0}
+.course .shootButton:enabled:active{transform:translateY(.12em) skewX(-14deg);box-shadow:none}
+
+/* Shot result and tracking data */
+.course .statStrip,.course #liveStats{
+ --cut:.74em;line-height:1.13;font-weight:750;letter-spacing:.045em;text-transform:uppercase;
+}
+.course .statStrip,.course .payoff{position:relative}
+.course .statStrip:enabled:hover{background:var(--matchGold)}
+.course .statStrip strong,.course #liveStats strong{
+ font:900 1.62em/1.05 Barlow;text-transform:none;color:inherit;padding-right:.12em;
+}
+.course .statStrip .resultOwner,.course .liveTag,.course .payoff b{color:var(--matchGold)}
+.course .statStrip .resultOwner{
+ padding:.1em .85em .1em .25em;border-right:1px solid #fff5da90;
+ display:flex;align-items:center;gap:.7em;min-width:0;max-width:16.2em;overflow:visible;
+}
+.course .statStrip .resultOwner>span:not(.face),.course .statStrip .resultOwner strong{
+ text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+}
+.course .statStrip .resultOwner>span:not(.face){padding-left:.16em}
+.course .statStrip .resultOwner .face{width:2.92em}
+.course .statStrip b{
+ transform:skewX(-13deg);background:var(--matchGold);color:var(--matchInk);font:900 1.4em/1 Barlow;
+ padding:.45em .38em .45em .68em;border-radius:.15em;
+}
+.course .payoff{--cut:.47em;padding:.5em .78em}
+.course .payoff b{font:900 1.19em/1 Barlow;transform:skewX(-12deg)}
+.course #turn:has(.complete){align-items:center;padding:.37em .65em;gap:.44em}
+.course #turn:has(.complete) .pill{font-size:1em}
+.course #turn [data-act="again"]{background:var(--matchGold);color:var(--matchInk);border-color:var(--matchGold)}
+
+/* Full standings, scorecards and shot history */
+.resultsBoard .victory,.stats .statHero{
+ --cut:.62em;clip-path:var(--clip);color:var(--matchPaper);border-radius:0;
+ background:repeating-conic-gradient(from 15deg at 87% 56%,#ffffff09 0 9deg,transparent 9deg 18deg),var(--matchSea);
+}
+.resultsBoard .victory small,.stats .statHero div:last-child strong{color:var(--matchGold)}
+.resultsBoard .victory h3{font:900 1.89em/1.1 Barlow;text-transform:uppercase}
+.resultsBoard .victory .prize{filter:drop-shadow(0 4px #02101a80)}
+.resultsBoard .rankHead,.resultsBoard .holeTable>div:first-child{
+ color:var(--matchPaper);font-weight:800;text-transform:uppercase;letter-spacing:.065em;
+}
+.resultsBoard .victory .face,.stats .statHero .face{background:none;border:none}
+.resultsBoard .placeRow,.resultsBoard .holeTable>div:not(:first-child){
+ --cut:.41em;clip-path:var(--clip);border-radius:0;background:linear-gradient(100deg,#163a51,#09263c);
+ color:var(--matchPaper);box-shadow:inset .21em 0 var(--tone);
+}
+.resultsBoard .rankList .placeRow:has(.m1){background:var(--matchSun);color:var(--matchInk)}
+.resultsBoard .placeRow b,.resultsBoard .holeTable>div:not(:first-child) b:last-child{font:900 1.43em/1.08 Barlow;color:inherit}
+.resultsBoard .placeRow strong,.resultsBoard .holeTable>div:not(:first-child) strong{font:900 1.21em Barlow;text-transform:uppercase}
+.resultsBoard .holeTable .face{width:1.88em}
+.resultsBoard .holeTable>div{padding-block:.25em}
+.stats .statHero{background:linear-gradient(100deg,#163a51,#09263c)}
+.stats .statHero small{color:var(--matchPaper)}
+.stats .statHero strong,.stats .statGrid strong{font:900 27px/1.12 Barlow;padding:.03em .12em .03em 0}
+.stats .statHero strong{max-width:215px}
+.stats .historyBar .round{color:var(--matchPaper);border:1.5px solid currentColor;background:none;box-shadow:none;border-radius:4px}
+.stats .historyBar .round:enabled:hover{color:var(--matchGold)}
+.stats .statGrid div{
+ --cut:.56em;clip-path:var(--clip);border:0;border-radius:0;background:var(--matchPaper);color:#304863;
+}
+.stats .statGrid strong{color:var(--matchInk)}
+@media(max-aspect-ratio:3/2),(max-width:1140px){
+ .course .boardHead,.course.edge .boardHead,.course.drive .boardHead{font-size:1.34em}
+ .course .boardHead b{font-size:.56em}
+}
+@media(max-width:1140px){
+ .course .gameBar .tools .pill{padding:0}
+ .course .pickMember{gap:.34em}
+ .course .member .face{width:2.91em}
+ .course .shotRail{left:5.12em}
+ .course .memberName strong,.course .up .memberName strong{font-size:1.27em}
+ .course .statStrip{font-size:1.08vw}
+ .course #turn .upNow{padding-right:1.12em}
+ .course #turn .turnMeter{margin-left:0}
+}
+@media(max-height:710px){
+ .resultsBoard .holeTable .face{width:1.65em}
+ .resultsBoard .holeTable{gap:4px}
+ .resultsBoard .placeRow .face{width:1.7em}
+}
+/* A narrow desktop window still needs all six scores and both turn names. */
+@media(max-width:960px){
+ .course #players{width:24vw}
+ .course .boardHead,.course.edge .boardHead,.course.drive .boardHead{font-size:1.2em;gap:.2em}
+ .course .boardHead b{letter-spacing:0}
+ .course .memberName .remaining,.course .up .memberName .remaining{font-size:1.24vw}
+ .course #turn{font-size:1.43vw}
+ .course #turn .turnMeter i{border-width:1px}
+ .course .shootButton,.course .shootButton:enabled:hover{font-size:2.08vw}
+ .course #connection .linkState{font-size:1.85vw}
+ .course #turn .complete{padding:.5em;gap:.33em}
+}
+
+/* Keep the full group visible in a shared lead. */
+.resultsBoard .champFaces:has(.face:nth-child(3)) .face{font-size:.92em}
+.resultsBoard .champFaces:has(.face:nth-child(4)){display:grid;grid-template-columns:repeat(3,2.26em);gap:0 .14em}
+.resultsBoard .champFaces:has(.face:nth-child(4)) .face{margin:0;width:2.26em}
+.resultsBoard .champFaces:has(.face:nth-child(4)):not(:has(.face:nth-child(5))){grid-template-columns:repeat(2,2.26em)}

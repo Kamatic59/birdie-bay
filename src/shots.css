@@ -1,0 +1,49 @@
+#shotTools{position:absolute;right:1.8vw;bottom:4.7vh}
+.shootButton{font:800 clamp(18px,1.78vw,38px) Outfit;position:relative;isolation:isolate;overflow:hidden;gap:.4em;padding:.57em 1em .68em;border:.16em solid white;border-radius:99px;color:#062958;background:linear-gradient(#fff583,#ffdc24);box-shadow:inset 0 -.17em #ffaa07,0 .19em #0e3972,0 .36em .65em #00235850}
+.shootButton .ico{width:1.34em;height:1.34em}
+#turn{left:53.5%;font-size:clamp(14px,1.37vw,31px);max-width:51vw}
+#turn .upNow strong{max-width:13.2vw}
+#turn .upNext strong{max-width:10vw}
+#turn .complete{font-size:.96em}
+.course #connection{left:1.2vw;width:24vw;bottom:2.15vh}
+.course #connection button{background:#102953ef}
+.hasStats #turn{bottom:12.1vh}
+.hasStats #shotTools{bottom:13.25vh}
+#lastResult,#liveStats{position:absolute;left:27vw;right:1.8vw;bottom:1.6vh;color:#fff}
+.statStrip,#liveStats{display:flex;align-items:center;background:linear-gradient(105deg,#183f83f7,#071d47fa);width:100%;padding:.58em .88em .65em;border-radius:1.18em;border:2px solid #a5d9ff;box-shadow:0 .26em #09366980;justify-content:space-around;gap:.34em;font-size:clamp(12px,min(1vw,1.78vh),22px);text-align:left;font-weight:900;color:#b3ddff}
+.statStrip span,#liveStats span{white-space:nowrap}
+.statStrip strong,#liveStats strong{display:block;font:800 1.4em/1.15 Outfit;color:white}
+.statStrip .resultOwner{color:#fff29c;overflow:hidden;text-overflow:ellipsis;max-width:14em}
+.resultOwner strong{color:#ffe657}
+.statStrip b{display:flex;align-items:center;gap:.15em;padding:.55em .5em .55em .8em;background:#ffffff1a;color:white;border-radius:50px}
+.statStrip:enabled:hover{transform:translateY(-2px);border-color:#fff068}
+#liveStats{width:auto;display:none;font-size:min(1.36vw,2.25vh);padding:.85em .9em;bottom:3.8vh}
+.liveTag{display:flex;align-items:center;gap:.55em;color:#ffdc23}
+.liveTag strong{max-width:12vw;overflow:hidden;text-overflow:ellipsis}
+#liveStats strong{margin-top:.12em}
+.flying #liveStats{display:flex;animation:showUp .34s ease-out}
+.flying :is(#shotTools,#turn,#lastResult,#shotNote,#roundInfo,.camera,.rulesBtn,#connection){visibility:hidden}
+.flying #players{pointer-events:none}
+.hasStats #lastResult{animation:showUp .3s ease-out}
+#shotNote:has(.payoff){background:none;padding:0;box-shadow:none;left:61%;right:auto;top:17vh;transform:translateX(-50%);max-width:46vw;white-space:nowrap}
+.payoff{display:flex;align-items:center;gap:.55em;padding:.38em .86em .48em .45em;border:3px solid white;border-radius:1.3em;color:#fff;background:linear-gradient(135deg,#164baf,#0a285a);font:900 min(2vw,3.6vh)/1.07 Barlow;box-shadow:0 .19em 0 #061d4b66,0 .37em 1em #133c7160;animation:popWin .43s cubic-bezier(.15,.8,.2,1.32) both}
+.payoff b{display:block;font:800 1.07em Outfit;color:#ffe840}
+.payoff .face{border:2px solid white}
+@keyframes popWin{from{opacity:0;scale:.4;rotate:-14deg}to{opacity:1;rotate:-3deg;scale:1}}
+.stats{width:830px}
+.statHero,.historyBar{display:flex;align-items:center;gap:14px}
+.statHero{padding:17px 20px;background:linear-gradient(115deg,#0b4491,#13336e);color:white;border-radius:20px}
+.statHero .face{width:68px;border:3px solid white}
+.statHero div{min-width:0}
+.statHero div+div{margin-left:auto}
+.statHero small{font-weight:1000;letter-spacing:.055em;font-size:13px;color:#badfff}
+.statHero strong{display:block;font:800 24px Outfit;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.statHero div:last-child strong{color:#fff050}
+.statGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.statGrid div{padding:13px 15px;border-radius:14px;background:#edf5ff;font-weight:900;color:#496687;font-size:15px;border:1px solid #d6eaff}
+.statGrid strong{display:block;font:800 24px Outfit;color:#112e62;margin-top:4px}
+.historyBar b{font-size:17px}
+.historyBar button:disabled{opacity:.4}
+.historyBar .primary{margin-left:auto;width:200px}
+@media(max-width:1140px){.gameBar .camera span{display:none}.gameBar .camera{width:var(--round);padding:0}.statStrip{font-size:1.13vw}#turn .upNext strong{max-width:8vw}.turnMeter{padding-left:.55em}.upNow,.upNext{gap:.48em;padding-right:.6em}}
+@media(max-height:670px){.stats .sheet{gap:12px;padding-block:16px}.statGrid div{padding:9px 13px}.statHero{padding:10px 17px}#turn{font-size:2.35vh}.statStrip{font-size:1.81vh}}

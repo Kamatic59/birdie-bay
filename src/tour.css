@@ -1,0 +1,97 @@
+/* Resort stationery. Fine gilded edges, cream ink and slanted actions. */
+:root{--paper:#fff2cd;--signal:#ffda09;--night:#031b31;--action-shape:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+body{background:var(--night)}
+.portraitSprite{display:block;aspect-ratio:1;width:100%;background-repeat:no-repeat}
+dialog,.sheet{--corner:16px;clip-path:polygon(var(--corner) 0,calc(100% - var(--corner)) 0,100% var(--corner),100% calc(100% - var(--corner)),calc(100% - var(--corner)) 100%,var(--corner) 100%,0 calc(100% - var(--corner)),0 var(--corner));border-radius:0;color:var(--paper)}
+dialog{background:#fae9b7;padding:1.5px;scrollbar-color:#ffda09 #061e35}
+dialog::backdrop{background:#001225bb;backdrop-filter:blur(5px)}
+.sheet{--corner:15px;background:#061e35}
+.sheet-top{border-bottom:1px solid #f7e7ba66}
+.sheet-top h2,.config .sheet-top h2{color:var(--paper);font:900 clamp(28px,4.2vh,47px)/1 Barlow,sans-serif;text-transform:uppercase;transform:skewX(-12deg);letter-spacing:.01em}
+.sheet-top .subtle{background:transparent;color:var(--paper);border:none;border-radius:0}
+.sheet-top .subtle:hover{color:var(--signal);background:#0b344d}
+.sheet h3{color:var(--paper);font-weight:680}
+.sheet p,.sheet .note,.sheet h3 small{color:#e2e9e3}
+.step b{background:var(--signal);color:var(--night);font:italic 900 21px Barlow;clip-path:var(--action-shape);border-radius:0;width:46px;aspect-ratio:1.35}
+.sheet .note,.segments{background:#123752;border-radius:4px}
+.segments button{color:var(--paper);border-radius:3px}
+.segments [aria-pressed=true]{color:var(--night);background:var(--signal);box-shadow:none}
+.checkline .toggle{background:#355875}
+.checkline .toggle[aria-checked=true]{background:#00877f}
+.sheet .primary,.sheet .secondary,.primary,.secondary{
+ border-radius:0;clip-path:var(--action-shape);font:italic 900 clamp(20px,2.8vh,30px)/1 Barlow,sans-serif;text-transform:uppercase;
+ background:var(--signal);color:var(--night);letter-spacing:.015em;padding:.5em 1.2em .66em;box-shadow:inset 0 -4px #ca8000
+}
+.primary:enabled:hover,.sheet .primary:enabled:hover{background:#ffe755}
+.sheet .secondary,.secondary{background:var(--paper);box-shadow:inset 0 -4px #bfa778}
+.exitMatch .primary,.exitMatch .primary:enabled:hover{color:#fff7dc;background:#bf3338;box-shadow:inset 0 -4px #701b23}
+:is(.sheet button,.titleScene button,.top button):focus-visible{outline:3px solid #4edac7;outline-offset:-5px;box-shadow:none!important}
+#notice{background:#051b33;border-radius:4px;border:1px solid #edd99d;color:var(--paper)}
+/* Opening postcard */
+.baySignature{display:block;aspect-ratio:3/1;background-position:center;background-repeat:no-repeat;background-size:contain}
+.pressStart span,.hubDeck .blurb b{
+ display:flex;align-items:center;justify-content:center;gap:.58em;background:#ffda08;color:#041c32;transform:skewX(-13deg);border-radius:.055em;
+ padding:.4em .93em .55em;box-shadow:inset 0 -.12em #c27b00,inset 0 .045em #fff390;transition:background .2s,scale .2s,translate .21s
+}
+.blurb b svg{width:1.03em}
+.titleScene .tools,.screen .top .tools{color:var(--paper);border:1px solid #ffedc348;background:#021c34ed;box-shadow:none;border-radius:6px;overflow:hidden}
+.titleScene .tools .round,.screen .top .tools .round{color:var(--paper);box-shadow:none;border:none;border-radius:0;background:transparent}
+.screen .top .tools .round .ico{color:inherit}
+.tools [data-act=help] circle{fill:currentColor}
+.screen .tools .round:enabled:hover{color:var(--signal);background:#ffefc50f;transform:none}
+.sweep{background:repeating-linear-gradient(105deg,#fcf1bc04 0 3vw,transparent 3vw 7vw),#031b30;border-color:var(--signal)}
+/* Menu. Centred art stays registered to its animation as the rails move. */
+.hub.screen .top{inset:3.2% 5.4% auto;height:13.5%}
+.hub .logo.baySignature{width:min(24vw,42vh);height:auto;transform:none;filter:none;transition:scale .2s}
+.hub .logo.baySignature:hover{scale:1.04}
+.hub .party{padding:.19em .72em .19em .28em;gap:.62em;border:1px solid #ffefbc85;border-radius:6px;
+ color:var(--paper);background:#031c32;box-shadow:none;font:600 clamp(16px,min(1.54vw,2.68vh),44px)/1 Outfit}
+.hub .party .face{width:2.52em;height:2.52em;border:1px solid #ffefbbd9;border-radius:50%;background:var(--tone);overflow:visible}
+.hub .party .portraitSprite{width:102%;max-width:none;flex:none}
+.hub .party .ico{color:var(--signal);border-radius:0;border-left:1px solid #fff3cc55;padding:0 0 0 .48em;width:1.52em;height:1.18em}
+.hub .party:hover{border-color:var(--signal)}
+.hub .hubDeck{--tilt:-7deg;left:50%;translate:-50% 0;transform:skewX(var(--tilt));width:min(84vw,146vh);top:21%;height:71%;gap:min(1.02vw,1.8vh)}
+.hub .destination{--notch:min(1.22vw,2.3vh);--edge:polygon(var(--notch) 0,calc(100% - var(--notch)) 0,100% var(--notch),100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,var(--notch) 100%,0 calc(100% - var(--notch)),0 var(--notch));
+ --rim:clamp(1px,.13vw,3px);background:#fff1c7;border:0;border-radius:0;clip-path:var(--edge);box-shadow:none;color:var(--paper);container-type:inline-size;transition:flex-grow .3s cubic-bezier(.21,.73,.25,1),background .19s}
+.hub .destination.chosen{background:var(--signal);flex-grow:1.29;--rim:clamp(3px,.29vw,7px)}
+.hub .destination:focus-visible{outline:0;box-shadow:none!important}
+.artCrop{position:absolute;inset:var(--rim);clip-path:var(--edge);overflow:hidden;pointer-events:none;background:#061c33}
+.hub .hubShade{background:linear-gradient(transparent 57%,#051c3214 65%,#03162eb0 79%,#02162beb 100%);z-index:1}
+.hub .chosen .hubShade{background:linear-gradient(transparent 37%,#05193030 48%,#03182ed9 70%,#03172dfc 95%)}
+.hub .hubDeck .destination .railName{
+ position:absolute;inset:auto 0 5.6%;width:100%;transform:none;writing-mode:horizontal-tb;flex-direction:column;gap:1.42vh;
+ font:900 min(15.3cqi,5.45vh)/1 Barlow,sans-serif;text-align:center;letter-spacing:.003em;color:var(--paper);
+ text-shadow:.055em .08em #02152c;transition:opacity .15s .08s,translate .22s .09s
+}
+.hub .railName strong{font-weight:900;transform:skewX(-5deg)}
+.hub .railName .resortMark{width:1.1em;height:1.1em;transform:skewX(7deg);filter:drop-shadow(0 2px 2px #061b2dba)}
+.hub .hubDeck .chosen .railName{opacity:0;translate:0 1em;transition:opacity .11s,translate .19s}
+.hub .blurb{color:var(--paper);left:0;bottom:5.7%;width:100%;transform:none;align-items:center;text-align:center;gap:1.54vh;text-shadow:0 2px 3px #0215279c}
+.hub .blurb strong{font:900 min(15cqi,6.1vh)/1 Barlow,sans-serif;text-transform:uppercase;transform:skewX(-5deg)}
+.h-challenges .posterScene{overflow:visible!important;z-index:1}
+@media(max-aspect-ratio:17/10){
+ .h-games .posterScene{transform:translateX(2.6%) scale(.91);transform-origin:50% 49%}
+}
+.gameShelf .landscape.pic-gold:before{background-position:76% 72%}
+.gameShelf .landscape.pic-ladder:before{background-position:76% 46%}
+.reduced .openingArt .twinkle,.reduced .flock{display:none}
+.hub .blurb span{font:500 min(6.2cqi,2.44vh)/1.19 Outfit,sans-serif;width:87%;text-wrap:balance;transform:skewX(7deg)}
+.hub .blurb b{font:900 min(7.1cqi,2.99vh)/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.012em;transform:skewX(-6deg);padding:.53em .9em .68em;margin-top:.45vh}
+@media(max-aspect-ratio:3/2){
+ .hub .hubDeck{height:66%;top:22%;--tilt:-5deg;width:88vw}
+ .hub .destination .hubPhoto{aspect-ratio:auto;width:min(43vh,29.6vw)}
+ .hub .blurb b{font-size:7cqi}
+}
+.hub .destination .hubPhoto{display:block;position:absolute;inset:0 -4.7vh;transform:skewX(calc(-1 * var(--tilt)));filter:none;z-index:0;background:#123d51}
+.hub .hubPhoto:after{display:none}
+.hub .destination .hubPhoto canvas.liveVista{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:fill}
+.hub .logo.baySignature{cursor:default;pointer-events:none}
+.hub .hubShade{background:linear-gradient(transparent 44%,#02193245 60%,#02182fd9 80%,#02182f 100%)}
+.hub .hubDeck .chosen .hubShade{background:linear-gradient(transparent 23%,#00172e30 38%,#03192fe3 65%,#02162e 98%)}
+.gameShelf .landscape .liveVista{position:absolute;inset:var(--rim);width:calc(100% - 2 * var(--rim));height:calc(100% - 2 * var(--rim));clip-path:var(--shape);pointer-events:none;z-index:-2}
+.gameShelf .landscape:before{display:none}
+.gameShelf #library .landscape:after{background:linear-gradient(97deg,#00162bfc 4%,#00192eee 25%,#02192fb8 39%,transparent 68%),linear-gradient(0deg,#0015286b,transparent 30%)}
+.gameShelf #library .landscape.expanded:after{background:linear-gradient(94deg,#00162bfd 0%,#031c30f5 31%,#00192eb8 48%,transparent 76%),linear-gradient(0deg,#0015286b,transparent 30%)}
+.screen #world .world-label{color:#fff1cc;background:#041e33f5;border-radius:2px;border:1px solid #ffe8b594;box-shadow:0 3px #0513214f;font-family:Outfit}
+.screen #world .target-tag b{border-radius:1px;color:#04172c;background:#fed122;font-family:Barlow}
+.screen #world .edge-tag,.screen #world .goal-tag{background:#ffda09;color:#041b31}
