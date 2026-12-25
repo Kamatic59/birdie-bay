@@ -1,0 +1,9 @@
+Set up Birdie Bay on this PC from https://github.com/Kamatic59/birdie-bay.
+
+Use an existing checkout if available. Check for local changes first and preserve them. Otherwise clone the main branch to a new folder. If Git is unavailable, download and extract the main branch ZIP. Read README.md and START HERE.txt.
+
+Open Birdie-Bay.html in Chrome or Edge. The playable build is included and runs offline. Do not install dependencies or start a server for normal play. Confirm that WebGL 2 renders the course. If Node.js is available, run node test-round.cjs and node test-physics.cjs. Run node build.cjs in a clean working copy and confirm it matches the included build. If Node is missing, continue testing the included HTML.
+
+Try Practice > Test shot and check Stats. Create a temporary two-player group in a fresh browser profile. Under Games, use Arcade games or scroll to Block Bash and Pin Rush. Turn reduced motion off for the animation check. Verify the blocks tumble, pins collide, a miss scores zero, turns rotate after two shots, and each new shot starts with a fresh layout. Leave existing player profiles intact.
+
+The SkyTrak receiver is a separate development task. Review src/adapter.js and the window.BirdieBay contract in README.md. Keep the tracker offline until a real receiver is ready. Report the folder path, commit if known, how to launch, what passed, and any steps you could not verify.

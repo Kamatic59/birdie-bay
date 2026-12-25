@@ -92,8 +92,6 @@
 }
 .course .pickMember{gap:.47em;padding-left:.24em}
 .course .member .face{width:3.22em;border:.1em solid var(--tone);box-shadow:0 0 0 .09em var(--matchInk)}
-:is(.course,.resultsBoard,.stats) .face .portraitSprite{width:121%;justify-self:center}
-.course .member .face .portraitSprite{width:130%}
 .course .member:has(:focus-visible){outline:2px solid var(--matchGold);outline-offset:-2px}
 .course .member.up:has(:focus-visible){outline-color:var(--matchInk)}
 .course .memberName strong,.course .up .memberName strong{

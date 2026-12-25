@@ -26,7 +26,7 @@ function progressFor(p,remaining=left(p)){
  const n=limit(p),size=batch(),sent=n-remaining
  return {turnsPerPlayer:n/size,turnNumber:1+Math.floor(sent/size),shotInTurn:1+sent%size}
 }
-const distanceType=(k=mode)=>k==='course'||(k!=='edge'&&prefs.measure?.[k]==='total')?'total':'carry'
+const distanceType=(k=mode)=>k==='course'||(k!=='edge'&&!isArcade(k)&&prefs.measure?.[k]==='total')?'total':'carry'
 const hasRound=k=>people.some(p=>spent(p,k)>0||tables[k]?.[p.id]!=null)
 function nextPlayer(){
  if(mode==='practice')return null
@@ -93,7 +93,7 @@ function startSetup(k){
    <div class="quickSet">${btn('preset-'+quick,'Quick · '+quick)+btn('preset-'+(2*quick),'Full · '+(2*quick))}</div>
    ${shotCounter(limit(null,k))}</div>
    <div class="roundOptions"><label>Shots per turn</label>${parts(turnSizes.map(n=>[n,String(n)]),setup.batch,'batch-','Shots per turn')}
-   ${isChallenge(k)?'<span>Score by carry</span>':k==='edge'?'<span>Land before the edge.</span>':'<label>Distance</label>'+parts([['carry','Carry'],['total','Total']],setup.measure,'measure-','Distance used')}</div>
+   ${isArcade(k)?'<span>Score by landing spot</span>':isChallenge(k)?'<span>Score by carry</span>':k==='edge'?'<span>Land before the edge.</span>':'<label>Distance</label>'+parts([['carry','Carry'],['total','Total']],setup.measure,'measure-','Distance used')}</div>
    <div id="plan" role="status" aria-live="polite" aria-atomic="true"></div>
    <div class="setList ${g.setting?'':'basic'}">
    <div class="setHead"><span>${people.length===1?'Player':'Players'}</span>${g.setting?'<span>'+g.setting+'</span>':''}</div>
@@ -131,7 +131,7 @@ function displayLeft(p,i){
 function scoreHeading(){
  if(mode==='practice')return 'Avg · '+prefs.unit
  if(mode==='course')return 'Strokes'
- if(isChallenge(mode))return 'Pts'
+ if(isChallenge(mode)||isArcade(mode))return 'Pts'
  return mode==='targets'?'Pts':(mode==='edge'?'To edge':distanceType()==='carry'?'Carry':'Total')+' · '+prefs.unit
 }
 function standings(){
@@ -196,7 +196,7 @@ function trophyArt(){
  <path fill="white" d="M21 0 24 8 32 11 24 14 21 22 18 14 10 11 18 8ZM115 1 117 6 123 8 117 10 115 15 113 10 107 8 113 6Z"/></svg>`
 }
 function rules(){
- if(openPlay()||isChallenge(mode)){
+ if(openPlay()||isChallenge(mode)||isArcade(mode)){
    pop('help',games[mode].name,`<p>${modeRule(mode)}</p>
    <div class="note"><h3>${mode==='course'?'Tee to green':mode==='practice'?'Shot history':'Taking turns'}</h3>
    <p>${mode==='course'?holes.map((h,i)=>'Hole '+(i+1)+' · '+h.name+' · '+dist(h.length)).join('<br>'):mode==='practice'?'Select Stats after a shot to compare your ball flights. Change players on the left.':roundPlan(limit(),batch())+(mode==='gold'?'.':'. Highest score wins.')}</p></div>

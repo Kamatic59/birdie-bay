@@ -44,7 +44,7 @@ function menuMotion(catalog=false){
    const activity=({games:'targets',challenges:'edge'})[key]||key
    const poses=[[ -27,70,10],[27,80,10],[0,120,20],[-27,162,30],[28,183,30],[0,233,40]]
    return range3D(host,{mode:games[activity].world||activity,activity,mini:{renderer,key:catalog&&key==='course'?'coast':key,tall:!catalog},remaining:158,hole:1,goal:150,edge:150,
-    unit:prefs.unit,reduce:true,targets:poses.map(([x,y,base])=>({x,y,base,radius:17}))})
+    unit:prefs.unit,reduce:true,targets:isArcade(activity)?[]:poses.map(([x,y,base])=>({x,y,base,radius:17}))})
  }
  function tick(now){
    frame=0

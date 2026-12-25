@@ -64,7 +64,7 @@ function dismiss(){
 const examples={targets:[130,80,210,90,160,50],drive:[212,148,268,175,225,183],edge:[6.4,4.2,12.7,1.8,7.2,2.5]}
 const canPreview=()=>keys.includes(mode)&&limit()>1&&!connected&&!keys.some(hasRound)
 function scoreText(value,digits=1){
- if(mode==='course'||isChallenge(mode))return String(value??0)
+ if(mode==='course'||isChallenge(mode)||isArcade(mode))return String(value??0)
  if(value==null)return mode==='targets'?'0':'—'
  if(mode==='targets')return String(value)
  return (prefs.unit==='yd'?value:value*.9144).toFixed(digits)
@@ -98,7 +98,17 @@ function home(restore=false){
    <header class="top">${btn('hubHome',icon('left')+'Main menu','pill mainMenu')}
    <h1 id="shelfTitle"><i></i>${heading}<i></i></h1>${tools()}</header>
    <div class="lobby"><aside id="players" aria-label="Player roster"></aside><section id="library" aria-labelledby="shelfTitle"></section></div>
+   ${section==='games'?btn('jumpGames','Arcade games ↓','jumpGames','','aria-controls="library"'):''}
  </div>`
+ const jump=$('.jumpGames')
+ if(jump){
+   const list=$('#library')
+   list.onscroll=()=>{
+     const bottom=list.scrollTop+list.clientHeight>=list.scrollHeight-6
+     jump.textContent=bottom?'Golf games ↑':'Arcade games ↓'
+     jump.dataset.top=String(bottom)
+   }
+ }
  renderRoster();library(restore?expanded:null)
  sceneIn()
  signal()
@@ -107,6 +117,8 @@ function home(restore=false){
 function sportMark(k){
  const flag='<path fill-rule="evenodd" d="M9 28 13 2h2l15 5-15.7 5.4L12 28q13 .4 12 4c-1 6-26 5-24 0 .6-2.1 4-3.5 9-4Zm-3 3q-3 2 4.3 2t4.2-2l-3-.5-.2 1.4H8.5l.2-1.4Z"/>'
  const marks={
+  blocks:'<path d="M7 6h8v6h8V2h10v10h8V6h8v30H33V25h-9v11H7Z"/><path d="m94 1 6 13 15 1-11 10 3 14-13-8-13 8 3-14-11-10 15-1Z"/><path d="m57 12 9 8-9 8" fill="none" stroke="currentColor" stroke-width="4"/>',
+  pins:'<circle cx="28" cy="22" r="16"/><path d="M48 31Q70 33 87 11" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 5"/>'+[91,107,123].map((x,i)=>'<path transform="translate('+x+' '+(i===1?5:0)+')" d="M-4 2q4-4 8 0v5h-8ZM-4 10h8c-1 6 9 11 1 23H-5C-13 21-3 16-4 10Z"/>').join(''),
   targets:`<g transform="translate(1 0) skewX(-10)">
    <path d="M45 20a18 18 0 1 1-36 0 18 18 0 1 1 36 0ZM37 20a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z" fill="none" stroke="currentColor" stroke-width="4.5"/>
    <circle cx="27" cy="20" r="4"/>
@@ -136,6 +148,8 @@ function illustratedGame(k,open){
  const g=games[k]
  const zoneDistance=n=>prefs.unit==='yd'?dist(n):yards(n)
  const summary={
+   blocks:`Hit the star pads at ${dist(100)}.<br>Score 10 per block and 30 for gold.<br>Each shot gets a fresh fort.`,
+   pins:`Land on the lane at ${dist(60)} – ${dist(120)}.<br>Score 10 per pin and 50 extra<br>for a strike.`,
    targets:'Land on a target to score.<br>Hit the center for triple points.',
    drive:'Choose carry or total distance.<br>The longest drive wins.',
    edge:'Land as close to the edge as you can.<br>Go over and the shot won’t count.',
@@ -265,7 +279,7 @@ function help(){
 const viewInfo=()=>{
  const p=current(),scale=mode==='gold'?1:{full:1,mid:.8,short:.6}[p.targets]
  return {mode:games[mode]?.world||mode,activity:mode,goal:mode==='ladder'?ladderGoal(p):null,...(mode==='course'?position():{}),edge:mode==='zone'?150:+p.edge,unit:prefs.unit,reduce:prefs.reduce,
-   targets:[[-27,70,10],[27,80,10],[0,120,20],[-27,162,30],[28,183,30],[0,233,40]].map(([x,y,base])=>({x,y:Math.round(y*scale),base,radius:17}))}
+   targets:isArcade(mode)?[]:[[-27,70,10],[27,80,10],[0,120,20],[-27,162,30],[28,183,30],[0,233,40]].map(([x,y,base])=>({x,y:Math.round(y*scale),base,radius:17}))}
 }
 function enter(k){
  dismiss();mode=k;expanded=k;page='range'
@@ -326,6 +340,14 @@ function action(a){
  if(inFlight&&!['sound','exit','endMatch','back','fullscreen'].includes(cmd))return
  if(mode&&['party','add','edit','savePlayer','remove','delete','face','color'].includes(cmd))return
  switch(cmd){
+   case 'jumpGames':{
+     const top=$('.jumpGames').dataset.top==='true'
+     if(expanded){expanded=null;library()}
+     const list=$('#library')
+     list.scrollTo({top:top?0:list.scrollHeight,behavior:prefs.reduce?'instant':'smooth'})
+     focusEl($(top?'#card-targets .banner':'#card-blocks .banner'))
+     break
+   }
    case 'hubHome':hub();break
    case 'hub':visit(v);break
    case 'party':groupModal();break

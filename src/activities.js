@@ -2,6 +2,8 @@
 const challengeKeys=['gold','ladder','zone']
 const holes=[{name:'Orchard Run',length:158},{name:'Maple Mill',length:329},{name:'Palm Point',length:472}]
 Object.assign(games,{
+ blocks:{name:'Block Bash',world:'drive',tag:'Bring down the fort!',rule:'Aim for the five star pads. Land nearby to shake the fort. Harder hits push the blocks farther. Dislodge gold blocks for 30 points, others for 10. The fort resets for each shot.'},
+ pins:{name:'Pin Rush',world:'targets',tag:'Roll for a strike!',rule:'Land between the checkered lines on the wood lane. A bowling ball rolls straight ahead from your landing spot. Each pin is worth 10 points. Knock all ten over for a 50-point bonus. Each shot gets a fresh rack.'},
  practice:{name:'Practice Range',rule:'Hit as many balls as you like. Select a player to change golfers. The board tracks average carry and the Stats button opens each shot.'},
  gold:{name:'Gold Rush',world:'targets',tag:'Find the golden rings!',rule:'Hit a gold ring for 2 points or a red center for 5. Other landings earn zero. Most points wins.'},
  ladder:{name:'Power Ladder',world:'drive',tag:'Climb the distance ladder!',rule:'Start at 150 yards of carry. Clear the goal for one point and move it 25 yards farther, up to 250. A miss keeps the same goal.'},
@@ -10,10 +12,12 @@ Object.assign(games,{
 })
 const isChallenge=k=>challengeKeys.includes(k)
 const openPlay=(k=mode)=>['course','practice'].includes(k)
-const modeKeys=()=>section==='course'?['course']:section==='challenges'?challengeKeys:keys
+const modeKeys=()=>section==='course'?['course']:section==='challenges'?challengeKeys:[...keys,'blocks','pins']
 const menuName=()=>section==='course'?'Course Play':section==='challenges'?'Challenges':'Pick a Game!'
 const exitLabel=()=>mode==='practice'?'End practice':'Exit game'
 const modeRule=k=>{
+ if(k==='blocks')return 'The star pads are '+dist(100)+' away. '+games[k].rule
+ if(k==='pins')return 'The landing zone runs from '+dist(60)+' to '+dist(120)+'. '+games[k].rule
  if(k==='ladder')return 'Start at '+dist(150)+' of carry. Clear the goal for one point and move it '+dist(25)+' farther, up to '+dist(250)+'. A miss keeps the same goal.'
  if(k==='zone')return 'Land short of the '+dist(150)+' cliff. Finish within '+yards(3)+' for 5 points or '+yards(10)+' for 2. Anything else earns zero.'
  return games[k].rule
@@ -108,6 +112,8 @@ function specialShot(){
 }
 function ladderGoal(p){return Math.min(250,150+(tables.ladder?.[p.id]||0)*25)}
 function extraTurn(p){
+ if(mode==='blocks')return 'Star pads · '+dist(100)
+ if(mode==='pins')return 'Lane · '+dist(60)+' – '+dist(120)
  if(mode==='practice')return 'Open range   ·   '+spent(p)+(spent(p)===1?' shot':' shots')
  if(mode==='course'){
    const at=position(p)

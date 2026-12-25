@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const src=file=>fs.readFileSync(path.join(__dirname,'src',file+'.js'),'utf8')
 const scope=vm.createContext({games:{}})
-vm.runInContext(src('round')+'\n'+src('activities')+'\n'+`
+vm.runInContext(src('arcade')+'\n'+src('round')+'\n'+src('activities')+'\n'+`
 const prefs={limits:{},batch:{}},mode='targets',people=[{id:'a'},{id:'b'}]
 const check=(n,size)=>{
  prefs.limits.targets=n
@@ -31,6 +31,6 @@ for(let n=1;n<=99;n++)for(const size of [1,2,3,5]){
  assert.equal(last.turnNumber,n/step)
  assert.equal(last.shotInTurn,step)
 }
-for(const k of ['targets','drive','edge'])assert.equal(scope.defaults(k,undefined),2)
+for(const k of ['targets','drive','edge','blocks','pins'])assert.equal(scope.defaults(k,undefined),2)
 for(const k of ['gold','ladder','zone'])assert.equal(scope.defaults(k,undefined),1)
-console.log('Passed 396 turn combinations and six mode defaults.')
+console.log('Passed 396 turn combinations and eight mode defaults.')

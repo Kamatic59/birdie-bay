@@ -10,6 +10,7 @@ function range3D(host,{mode,targets=[],edge,unit,reduce,mini=null,remaining=365,
 
  let seed=300,rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,1,1,1500),gl=renderer.domElement
+ const arcade=isArcade(activity)
  const tropical=mode==='targets',desert=mode==='drive',rim=mode==='edge'
  const practice=mode==='practice',course=mode==='course',inland=practice||course
  const pin=course?Math.max(10,Math.min(600,Number(remaining)||10)):0
@@ -54,11 +55,11 @@ const golden=activity==='gold',twilight=activity==='zone'||activity==='ladder'
  }
  const sky=new T.Mesh(new T.SphereGeometry(1250,36,24),skyMat);sky.renderOrder=-5;scene.add(sky)
 
- const center=course?pin/2:rim?edge/2:desert||practice?182:141
+ const center=arcade?121:course?pin/2:rim?edge/2:desert||practice?182:141
  light.position.set(-209,204,64-center);light.target.position.set(0,0,-center)
  scene.add(light,light.target)
  // Bake the static scene once. Tiny wind and water animations do not invalidate its shadow map.
- const extent=course?Math.max(124,pin*.55+55):rim?160:desert||practice?236:203
+ const extent=arcade?91:course?Math.max(124,pin*.55+55):rim?160:desert||practice?236:203
  light.castShadow=true;light.shadow.mapSize.set(mini?768:2048,mini?768:2048)
  Object.assign(light.shadow.camera,{left:-extent,right:extent,bottom:-extent,top:extent,near:45,far:705})
  light.shadow.camera.updateProjectionMatrix()
@@ -576,13 +577,13 @@ if(activity!=='zone'){
      const x=d*33,z=-45-12*j
      quad(ivory,[x-1.4,.082,z],[x+1.4,.082,z],[x,.082,z-3],[x-1.4,.082,z])
    }
-   else for(let j=0;j<3;j++){
+   else if(!arcade)for(let j=0;j<3;j++){
      for(const d of [-1,1]){
        const x=8*d,z=-66-9*j
        box(x,.055,z,17.9,.1,2.5,j===2?0xffda30:0xf7ffcc,-d*.43)
      }
    }
-   for(let d=50;d<=400;d+=50){
+   for(let d=50;!arcade&&d<=400;d+=50){
      for(let i=-16;i<17;i++)box(i*4,.025,-d,2.5,.05,.74,0xfdffe8)
      for(let j of [-1,1]){
        flag(j*54,0,-d,1.52,d%100?0xffd42c:0xf94514,j)
@@ -696,6 +697,7 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
    m.position.set([171,-139,-100][j],[56,54,77][j],[-239,-322,-465][j])
    drifters.push([m,m.position.y])
  }
+ const toys=arcade?arcadeWorld(activity,{box,cyl,ball,quad,assemble,merge,solids,flag,label,fmt,navy,ivory}):null
  const fixed=merge()
  fixed.castShadow=true;fixed.receiveShadow=true
  let current='range',focus=-1,lastShot=null,frame=0,old=0,transition=null
@@ -710,7 +712,7 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
  }
  function view(type='range',idx=-1,instant=false){
    current=type;focus=idx
-   const forward=tropical?70-targets[0].y:0
+   const forward=tropical&&!arcade?70-targets[0].y:0
    let p=v(0,36,30+forward),l=v(0,1,-138+forward*1.38)
    if(rim){p=v(0,33,30);l=v(0,0,-(103+edge*.13))}
    if(desert){p=v(0,38,28);l=v(0,0,-129)}
@@ -721,9 +723,13 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
      l=v(0,1,-Math.min(pin,34+pin*.34))
    }
 
+   if(arcade){
+     p=activity==='blocks'?v(0,31,-9):v(0,40,12)
+     l=activity==='blocks'?v(0,10,-107):v(0,4,-105)
+   }
    if(type==='over'){
-    const length=course?pin+33:rim?edge:desert||practice?410:305-forward*3
-    const focusZ=tropical?-(targets[0].y+targets.at(-1).y)/2:-length*.5
+    const length=arcade?155:course?pin+33:rim?edge:desert||practice?410:305-forward*3
+    const focusZ=arcade?-102:tropical?-(targets[0].y+targets.at(-1).y)/2:-length*.5
     p=v(0,Math.max(length*(course?1.74:1.44),course?86:225),focusZ+(course?12:30));l=v(0,0,focusZ)
    }else if(type==='focus'&&targets[idx]){
      const t=targets[idx];p=v(t.x+19,23,43-t.y);l=v(t.x,0,-t.y)
@@ -872,11 +878,12 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
    const model=flightPath(shot)
    const radius=.265,swing=.54,hang=clip(model.duration||3,.3,30),fall=water?.53:0
    const run=water?0:Math.min(3.8,.68+.58*Math.sqrt(Math.abs(rollout)))
-   const impact=swing+hang+fall,finishAt=impact+Math.max(1.28,run+.65)
+   const impact=swing+hang+fall,finishAt=impact+(arcade?(shot.arcade?.active?(activity==='blocks'?3.48:3.86):1.38):Math.max(1.28,run+.65))
    const fromCam=cam.position.clone(),fromLook=look.clone(),tee=v(0,radius+.04,0)
    const teeCam=v(0,12,38),teeLook=v(0,6,-8)
    const ground=(x,y)=>{
      if(course&&Math.hypot(x,y-pin)<=14.4)return .23
+     if(arcade)return .26
      if(!tropical)return .095
      for(const t of targets){
        const r=Math.hypot(t.x-x,t.y-y)
@@ -922,7 +929,7 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
    // Keep the white ball distinct when the translucent streak runs toward the lens.
    ball.material.transparent=true;ball.renderOrder=20
    const shadow=meshFX(new T.CylinderGeometry(1,1,.018,24),{color:0x12243a,transparent:true,opacity:.35,depthWrite:false})
-   const hit=tropical&&shot.hit,celebrate=hit||(!water&&rim&&Math.abs(edge-total)<4)||(course&&(shot.hit||Math.hypot(end.x,total-pin)<=14))
+   const hit=(arcade||tropical)&&shot.hit,celebrate=hit||(!water&&rim&&Math.abs(edge-total)<4)||(course&&(shot.hit||Math.hypot(end.x,total-pin)<=14))
    const impactSpot=water?splash:land.clone().add(v(0,-radius+.18,0))
    const scorePoint=hit&&shot.measure==='total'?end.clone().add(v(0,-radius+.18,0)):impactSpot
    const scoreTime=impact+(hit&&shot.measure==='total'?run*.85:0)
@@ -946,12 +953,14 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
      const elapsed=Math.max(0,(now-start)/1000)
      const t=elapsed-swing,post=elapsed-impact,u=clamp(t/hang)
      const pos=path(t)
+     toys?.impact(shot,post)
+     if(toys&&post>=0)renderer.shadowMap.needsUpdate=true
      if(t>=0&&!reduce)onFrame?.({distance:-pos.z,height:t<hang?model.sample(u).h:Math.max(0,pos.y-radius-ground(pos.x,-pos.z)),impact:post>=0,elapsed:t})
-     ball.position.copy(pos);ball.visible=!water||post<0
+     ball.position.copy(pos);ball.visible=(!water||post<0)&&!(arcade&&post>=0&&shot.arcade?.active)
      const spin=rpm*TAU/60*(1-Math.exp(-.037*u*hang))/.037
      ball.quaternion.setFromAxisAngle(spinAxis,spin)
      if(t>=hang&&!water)ball.rotateOnWorldAxis(v(1,0,slope).normalize(),-(-pos.z-carry)/radius)
-     shadow.visible=!water||u<1
+     shadow.visible=ball.visible&&(!water||u<1)
      const h=ground(pos.x,-pos.z),elev=clamp((pos.y-h-radius)/26)
      shadow.position.set(pos.x+.31*elev,h+.03,pos.z-.24*elev)
      shadow.scale.set(.38+elev*.45,.68,.38+elev*.45);shadow.material.opacity=.41-.29*elev
@@ -970,12 +979,20 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
          const wide=Math.sin(Math.PI*u)**2
          const sight=air(u),frac=carry>0?clamp(-sight.z/carry):u
          const x=offline*frac*.88+sight.x*.12
-         const ahead=clamp(rollout/45)*18*approach
+         const ahead=arcade?0:clamp(rollout/45)*18*approach
          const anchor=v(x+ahead*slope,sight.y,-carry*frac-ahead)
          const dist=38+32*wide-8*approach
          const side=water?1.73*approach:.32*approach
          const eye=v(anchor.x+Math.sin(side)*dist,12+11*wide+8*approach+sight.y*.73,anchor.z+Math.cos(side)*dist)
          const aim=v(anchor.x,sight.y*.82+6*(1-approach)+approach,anchor.z-8*(1-approach))
+         if(arcade){
+           const fort=activity==='blocks',hit=shot.arcade?.active
+           const center=hit?Math.max(-16,Math.min(16,offline*.52)):offline
+           const aimD=hit?(fort?107:Math.min(144,carry+Math.max(0,post)*75+9)):carry
+           const ease=smooth((u-.48)/.52)
+           eye.lerp(v(center+9,fort?48:36,(fort?80:50)-aimD),ease)
+           aim.lerp(v(center,hit?(fort?14:4):0,-aimD),ease)
+         }
          if(water)aim.y-=5.6*smooth((post+fall)/.74)
          cam.position.lerpVectors(teeCam,eye,follow)
          look.lerpVectors(teeLook,aim,follow)
@@ -990,6 +1007,8 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
    cinema=tick
  }
  const erase=()=>{
+    toys?.reset()
+    if(toys)renderer.shadowMap.needsUpdate=true
     cinema=null
     for(const m of shotFX.splice(0)){scene.remove(m);m.geometry.dispose();m.material.dispose()}
     lastShot=null
@@ -998,6 +1017,7 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
  function point(shot,color){
    erase()
    if(!shot){render();return}
+   toys?.impact(shot,4)
    const {carry,offline=0}=shot,total=shot.total??carry
    const x=carry>0?offline*total/carry:offline
    lastShot={x,y:total}
@@ -1045,6 +1065,8 @@ const z=-y,c=golden?0x102243:[0x0855c9,0x0855c9,0x009eae,0x0744c0,0x0744c0,0x008
      practice:[[56,21,-108],[89,18,-197],68],
      games:[[66,32,-126],[89,16,-236],63],
      challenges:[[29,22,-169],[54,27,-266],50],
+     blocks:[[-17,19,-45],[0,15,-110],39],
+     pins:[[17,21,-85],[0,6,-138],33],
      targets:[[-4,22,-19],[-27,1,-70],36],
      drive:[[-18,20,-21],[0,7,-135],33],
      edge:[[26,20,-96],[9,4,-162],37],

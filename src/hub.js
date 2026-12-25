@@ -2,7 +2,7 @@
 const hubs={
  course:['Course Play','Play three holes from tee to green.','Choose course'],
  practice:['Practice','Hit unlimited shots and review your stats.','Enter range'],
- games:['Games','Play Target Golf, Long Drive or The Edge.','Pick a game'],
+ games:['Games','Choose from five games, including Block Bash and Pin Rush.','Pick a game'],
  challenges:['Challenges','Test your power and accuracy in three events.','View challenges']
 }
 function resortMark(key){

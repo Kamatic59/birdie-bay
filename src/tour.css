@@ -1,7 +1,6 @@
 /* Resort stationery. Fine gilded edges, cream ink and slanted actions. */
 :root{--paper:#fff2cd;--signal:#ffda09;--night:#031b31;--action-shape:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 body{background:var(--night)}
-.portraitSprite{display:block;aspect-ratio:1;width:100%;background-repeat:no-repeat}
 dialog,.sheet{--corner:16px;clip-path:polygon(var(--corner) 0,calc(100% - var(--corner)) 0,100% var(--corner),100% calc(100% - var(--corner)),calc(100% - var(--corner)) 100%,var(--corner) 100%,0 calc(100% - var(--corner)),0 var(--corner));border-radius:0;color:var(--paper)}
 dialog{background:#fae9b7;padding:1.5px;scrollbar-color:#ffda09 #061e35}
 dialog::backdrop{background:#001225bb;backdrop-filter:blur(5px)}
@@ -47,7 +46,6 @@ dialog::backdrop{background:#001225bb;backdrop-filter:blur(5px)}
 .hub .party{padding:.19em .72em .19em .28em;gap:.62em;border:1px solid #ffefbc85;border-radius:6px;
  color:var(--paper);background:#031c32;box-shadow:none;font:600 clamp(16px,min(1.54vw,2.68vh),44px)/1 Outfit}
 .hub .party .face{width:2.52em;height:2.52em;border:1px solid #ffefbbd9;border-radius:50%;background:var(--tone);overflow:visible}
-.hub .party .portraitSprite{width:102%;max-width:none;flex:none}
 .hub .party .ico{color:var(--signal);border-radius:0;border-left:1px solid #fff3cc55;padding:0 0 0 .48em;width:1.52em;height:1.18em}
 .hub .party:hover{border-color:var(--signal)}
 .hub .hubDeck{--tilt:-7deg;left:50%;translate:-50% 0;transform:skewX(var(--tilt));width:min(84vw,146vh);top:21%;height:71%;gap:min(1.02vw,1.8vh)}

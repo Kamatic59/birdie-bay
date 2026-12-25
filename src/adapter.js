@@ -1,6 +1,6 @@
 // Public integration seam. This file intentionally starts with NO device connected.
 // Connect your authorized local receiver here on the simulator computer.
-const validScore=n=>Number.isFinite(n)&&n>=0&&(mode==='targets'||mode==='course'||isChallenge(mode)?Number.isInteger(n)&&n<=99999:n<=650)
+const validScore=n=>Number.isFinite(n)&&n>=0&&(mode==='targets'||mode==='course'||isArcade(mode)||isChallenge(mode)?Number.isInteger(n)&&n<=99999:n<=650)
 function showResults(){
  preview=false
  if(mode){renderRoster();showTurn()}
@@ -63,6 +63,7 @@ window.BirdieBay=Object.freeze({
  present({game,playerId,carry,offline,apex,score,caption,total,ballSpeed,clubSpeed,launch,sideAngle,backspin,sidespin,descent,duration}={}){
    if(testing()||inFlight)return false
    if(!mode||game!==mode||dialog.open||!activeId||activeId!==playerId||!left(current()))return false
+   if(isArcade(mode))score=null
    if(score!==null&&!validScore(score))return false
    if(carry!=null&&(!Number.isFinite(carry)||carry<0||carry>650))return false
    if(offline!=null&&(!Number.isFinite(offline)||Math.abs(offline)>400))return false
@@ -77,7 +78,8 @@ window.BirdieBay=Object.freeze({
    const summary=score==null?'Miss':points?score+(score===1?' pt total':' pts total'):yards(score)
    const s={source:'tracker',game,playerId,score,carry,offline,apex,total,ballSpeed,clubSpeed,launch,sideAngle,backspin,sidespin,descent,duration,summary,caption:String(caption||'').slice(0,80),name:p.name,face:p.face,color:p.color,number:spent(p)+1}
    fillLaunch(s)
-   if(mode==='course'&&(s.carry==null||s.offline==null))return false
+   if((mode==='course'||isArcade(mode))&&(s.carry==null||s.offline==null))return false
+   if(isArcade(mode))arcadeResult(p,s)
    s.roll=s.total!=null&&s.carry!=null?r1(s.total-s.carry):null
    s.water=(mode==='edge'||mode==='zone')&&s.carry>viewInfo().edge
    if(s.carry!=null&&s.offline!=null&&!prefs.reduce)playAttempt(s)

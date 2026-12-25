@@ -154,3 +154,10 @@
   font:700 max(14px,.45em)/1 Outfit,sans-serif;text-transform:uppercase;letter-spacing:.13em
 }
 .gameShelf .stub b svg{width:1em;height:1.15em}
+
+.gameShelf .jumpGames{
+ position:absolute;right:7.35vw;bottom:1.25vh;min-height:4.25vh;
+ color:#ffde44;background:transparent;font:750 clamp(14px,2vh,26px) Outfit;
+ padding:.1em .8em;border-radius:.25em;
+}
+.gameShelf .jumpGames:hover,.gameShelf .jumpGames:focus-visible{background:#123554;color:#fff5cb}

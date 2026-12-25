@@ -21,6 +21,7 @@ Edit the source under src, then run the following in this folder with Node.js.
 The included build and test scripts have no npm dependencies.
 
     node test-round.cjs
+    node test-physics.cjs
     node build.cjs
 
 The build replaces Birdie-Bay.html. Refresh the browser after rebuilding.
@@ -29,13 +30,19 @@ For real shots, start with "Hook up the data later" in README.md and the
 window.BirdieBay interface in src/adapter.js. Device communication and
 hardware scoring for games and challenges still need a separate receiver.
 
+ARCADE GAMES
+
+Open Games and choose Arcade games at the bottom of the list. Test shot
+works with both Block Bash and Pin Rush. Turn reduced motion off to watch
+blocks topple and pins collide. The new modes score landings locally.
+
 FOLDER GUIDE
 
   README.md                     Play, build and shot data instructions
   WORKFLOW.md                   Design decisions and research links
   src                           Editable game, UI, physics and adapter
   lib, fonts, art               Local dependencies, licenses and artwork
-  design/Course-Art.html        Reference art and all eight playable scenes
+  design/Course-Art.html        Original eight course studies and game views
   design/Birdie-Bay-Audit.html  Match audit with before-and-after screenshots
   design/screenshots            App walkthrough
   design/archive                Earlier title concepts, unused in the app

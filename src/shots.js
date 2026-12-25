@@ -12,6 +12,7 @@ const signed=(n,label)=>n===0?label:label+(n<0?' L':' R')
 const displayNum=(n,u='')=>n==null?'—':n.toLocaleString('en-US',{maximumFractionDigits:1})+u
 
 function simulate(){
+ if(isArcade(mode))return arcadeTest(current())
  if(!keys.includes(mode))return specialShot()
  const p=current(),opts=viewInfo(),seq=spent(p),measure=distanceType()
  const jitter=d=>(Math.random()*2-1)*d
@@ -122,7 +123,7 @@ function playAttempt(s){
    const scoreNode=document.querySelectorAll('.member .score')[people.indexOf(player)]
    bounceElement(scoreNode)
    if(dialog.open)return
-   if(!isTest){$('#shotNote').textContent=s.caption||'';return}
+   if(!isTest&&!s.arcade){$('#shotNote').textContent=s.caption||'';return}
    const note=$('#shotNote')
    note.innerHTML=`<span class="payoff">${avatar(s)}<span>${esc(s.headline)}<b>${esc(s.summary)}</b></span></span>`
    if(s.hit||s.headline==='New best!')sparkle(innerWidth*.61,innerHeight*.31,true)
